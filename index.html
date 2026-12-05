@@ -14,7 +14,7 @@ button{font:inherit;font-size:17px;border:0;border-radius:16px;padding:12px 18px
 #bar{max-width:520px;margin:4px auto;height:6px;background:#eadfd3;border-radius:3px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#f2a93b}
 body.night{background:#1d1f33;color:#8d8aa8}body.night .st,body.night #bar{opacity:.06}body.night button{background:#2a2c45;color:#b9b6d6}body.night #pl{background:#3a3560}
 .ttl{position:absolute;top:9%;left:0;right:0;font-family:Marhey,-apple-system,sans-serif;color:#7a5a8c;line-height:1.05}.ttl small{display:block;font-size:clamp(13px,3.6vw,20px);color:#b08aa8;margin-bottom:6px;letter-spacing:.5px}.ttl b{display:block;font-size:clamp(48px,15vw,92px);font-weight:700;color:#e98aa4;text-shadow:0 3px 0 #fff,0 6px 14px #e98aa455}.ttl span{display:block;font-size:clamp(24px,7vw,44px);font-weight:500;color:#9a7ab8;text-shadow:0 2px 0 #fff;margin-top:2px}</style></head><body>
-<h1>حكايات قبل النوم</h1><small>فرفور وجرة العسل · تجربة الصوت والصور v0.07</small>
+<h1>حكايات قبل النوم</h1><small>فرفور وجرة العسل · تجربة الصوت والصور v0.08</small>
 <div class="st"><div class="s on"><div class="ph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600"><defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
   <stop offset="0" stop-color="#cfe9f7"/><stop offset="1" stop-color="#fdf6e9"/></linearGradient>
@@ -152,7 +152,9 @@ body.night{background:#1d1f33;color:#8d8aa8}body.night .st,body.night #bar{opaci
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 // segment number -> scene number
-const MAP=[1,2,3,4,4,4,5,5,5,5,6,6,7,7,8,9];
+const MAP=[0,2,3,4,4,4,5,5,5,5,6,6,7,7,8,9];
+// segment 1 stays on the cover until the grandma starts «في غابة خضراء»
+const CUE={0:[17.2,1]};
 const VOICE=['الجدة','الجدة','الجدة','دبدوب','الجدة','سمسومة','الجدة','الأم','الجدة','الأم','الجدة','فرفور','الجدة','دبدوب','الجدة','الجدة'];
 const S=[...document.querySelectorAll('.s')],au=document.getElementById('au'),bar=document.querySelector('#bar i'),segEl=document.getElementById('seg');
 let k=0,playing=false,gap,ended=false;
@@ -168,7 +170,7 @@ function next(){clearTimeout(gap);if(k===15){playing=false;ended=true;pl.textCon
 function skip(){segEl.textContent='المقطع '+(k+1)+' لم يُسجَّل بعد · '+VOICE[k];clearTimeout(gap);gap=setTimeout(next,2500);}
 au.onended=()=>{gap=setTimeout(next,700)};
 au.onerror=()=>{if(playing)skip();};
-au.ontimeupdate=()=>{if(au.duration)bar.style.width=((k+au.currentTime/au.duration)/16*100)+'%';};
+au.ontimeupdate=()=>{const c=CUE[k];if(c&&au.currentTime>=c[0]&&cur!==c[1])show(c[1]);if(au.duration)bar.style.width=((k+au.currentTime/au.duration)/16*100)+'%';};
 pl.onclick=()=>{if(ended){ended=false;load(0);}if(!playing&&cur===0)show(MAP[k]);if(playing){playing=false;au.pause();clearTimeout(gap);pl.textContent='▶ استمع';}else{playing=true;pl.textContent='⏸ إيقاف';au.play().catch(skip);}};
 nx.onclick=()=>{clearTimeout(gap);ended=false;if(!playing)pl.textContent='▶ استمع';load(k+1);if(playing)au.play().catch(skip);};
 pv.onclick=()=>{clearTimeout(gap);ended=false;if(!playing)pl.textContent='▶ استمع';load(k-1);if(playing)au.play().catch(skip);};
