@@ -44,13 +44,24 @@ body.full #fs.hide{opacity:0;pointer-events:none}
  body.full .s p{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,calc(100dvh*1.333));margin:0;padding:22px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#241f2ecc);font-size:19px}
  body.full #fs{bottom:auto;top:calc(10px + env(safe-area-inset-top));left:auto;right:calc(14px + env(safe-area-inset-right));transform:none}
 }
+.cam{overflow:hidden;border-radius:6px}
+.cam img{border-radius:0!important;transform-origin:50% 60%}
+.s.on .cam.k0 img,.s.out .cam.k0 img{animation:kb0 16s ease-in-out infinite alternate}
+.s.on .cam.k1 img,.s.out .cam.k1 img{animation:kb1 16s ease-in-out infinite alternate}
+.s.on .cam.k2 img,.s.out .cam.k2 img{animation:kb2 16s ease-in-out infinite alternate}
+@keyframes kb0{from{transform:scale(1)}to{transform:scale(1.14)}}
+@keyframes kb1{from{transform:scale(1.14) translateX(4%)}to{transform:scale(1.14) translateX(-4%)}}
+@keyframes kb2{from{transform:scale(1.16) translate(-3%,2%)}to{transform:scale(1.04) translate(2%,-1%)}}
+.s:first-child .cam img{animation:none!important}
+@media (prefers-reduced-motion:reduce){.cam img{animation:none!important}}
+body.full .cam{border-radius:0}
 </style></head><body>
 <header><a id="home" href="index.html">⌂ الحكايات</a><h1>حكايات قبل النوم</h1><i></i></header>
 <div class="st" id="st"></div>
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.16</div>
+<div id="ver">v0.18</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <audio id="au" preload="auto" playsinline></audio>
 <script>
@@ -59,7 +70,7 @@ const st=document.getElementById('st'),au=document.getElementById('au'),bar=docu
 let D,S=[],N=0,k=0,cur=0,playing=false,ended=false,gap;
 
 fetch(dir+'story.json').then(r=>r.json()).then(d=>{D=d;N=d.segments.length;document.title=d.title+' '+(d.subtitle||'')+' · حكايات قبل النوم';
- st.innerHTML=d.captions.map((c,i)=>`<div class="s${i?'':' on'}"><div class="ph"><img src="${dir}scene${i}.svg" alt="">${i?'':`<div class="ttl"><small>حكايات قبل النوم</small><b>${d.title}</b><span>${d.subtitle||''}</span></div>`}</div><p${i?'':' id="cvcap"'}>${c||'اضغط «استمع» لتبدأ الحكاية'}</p></div>`).join('');
+ st.innerHTML=d.captions.map((c,i)=>`<div class="s${i?'':' on'}"><div class="ph"><div class="cam k${i%3}"><img src="${dir}scene${i}.svg" alt=""></div>${i?'':`<div class="ttl"><small>حكايات قبل النوم</small><b>${d.title}</b><span>${d.subtitle||''}</span></div>`}</div><p${i?'':' id="cvcap"'}>${c||'اضغط «استمع» لتبدأ الحكاية'}</p></div>`).join('');
  S=[...st.querySelectorAll('.s')];load(0,true);
 }).catch(()=>{st.innerHTML='<p style="padding:40px">تعذّر تحميل الحكاية</p>';});
 
