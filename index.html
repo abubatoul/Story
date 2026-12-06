@@ -27,7 +27,7 @@ h1{font-family:Marhey,-apple-system,sans-serif;font-size:clamp(34px,10vw,52px);m
 </style></head><body>
 <div class="top"><div class="stars">✦ ☾ ✦</div><h1>حكايات قبل النوم</h1><p>حكايات بقيم جميلة، تحكيها لكم الجدة</p></div>
 <div class="grid" id="grid"></div>
-<div id="ver">v0.20</div>
+<div id="ver">v0.21</div>
 <script>
 const g=document.getElementById('grid');
 const soon='<div class="card soon"><div class="m">🌙</div><h2>حكاية جديدة</h2><p>قريبًا…</p></div>';
@@ -37,4 +37,18 @@ fetch('stories/list.json').then(r=>r.json()).then(list=>{
   <div class="meta"><h2>${s.title}</h2><span class="chip">${s.value}</span></div>
   <div class="mins">${s.mins} دقائق تقريبًا</div></a>`}).join('')+soon;
 }).catch(()=>{g.innerHTML='<p>تعذّر تحميل قائمة الحكايات</p>'+soon;});
-</script></body></html>
+</script><script>/* عدّاد فتحات «حكايات قبل النوم» (Firebase): رقم عشوائي للجهاز فقط بدون بيانات شخصية. لا يعدّ فتحاتك أنت ولا صفحات التجربة ولا بدون إنترنت. */
+(function(){ try{
+  if(!navigator.onLine) return; if(localStorage.getItem('skipgc')==='t') return;
+  if(/test_/i.test(location.pathname)) return; if(!/(^|\.)qurank\.app$|\.github\.io$/i.test(location.hostname)) return;
+  if(sessionStorage.getItem('qs-cnt')) return; sessionStorage.setItem('qs-cnt','1');
+  const B='https://khatmat-quraan-default-rtdb.europe-west1.firebasedatabase.app/khatma/storyStats';
+  let id=localStorage.getItem('qs-id'), isNew=false;
+  if(!id){ id=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)); localStorage.setItem('qs-id',id); isNew=true; }
+  const now=Date.now(), d=new Date(now+3*3600*1000).toISOString().slice(0,10);
+  const put=(p,v)=>fetch(B+p+'.json',{method:'PUT',body:JSON.stringify(v),keepalive:true}).catch(()=>{});
+  const inc={'.sv':{increment:1}};
+  setTimeout(()=>{ put('/total/opens',inc); put('/days/'+d+'/opens',inc); put('/days/'+d+'/dev/'+id,true); put('/devices/'+id+'/last',now); if(isNew){ put('/devices/'+id+'/first',now); put('/total/devices',inc); } },4000);
+}catch(e){} })();
+</script>
+</body></html>

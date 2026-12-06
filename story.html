@@ -61,7 +61,7 @@ body.full .cam{border-radius:0}
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.20</div>
+<div id="ver">v0.21</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <audio id="au" preload="auto" playsinline></audio>
 <script>
@@ -106,4 +106,18 @@ function onRot(){if(land.matches&&!document.body.classList.contains('full')){aut
  else if(!land.matches&&autoFull){autoFull=false;document.body.classList.remove('full');}}
 (land.addEventListener?land.addEventListener('change',onRot):land.addListener(onRot));onRot();
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!autoFull)document.body.classList.remove('full');});
-</script></body></html>
+</script><script>/* عدّاد فتحات «حكايات قبل النوم» (Firebase): رقم عشوائي للجهاز فقط بدون بيانات شخصية. لا يعدّ فتحاتك أنت ولا صفحات التجربة ولا بدون إنترنت. */
+(function(){ try{
+  if(!navigator.onLine) return; if(localStorage.getItem('skipgc')==='t') return;
+  if(/test_/i.test(location.pathname)) return; if(!/(^|\.)qurank\.app$|\.github\.io$/i.test(location.hostname)) return;
+  if(sessionStorage.getItem('qs-cnt')) return; sessionStorage.setItem('qs-cnt','1');
+  const B='https://khatmat-quraan-default-rtdb.europe-west1.firebasedatabase.app/khatma/storyStats';
+  let id=localStorage.getItem('qs-id'), isNew=false;
+  if(!id){ id=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)); localStorage.setItem('qs-id',id); isNew=true; }
+  const now=Date.now(), d=new Date(now+3*3600*1000).toISOString().slice(0,10);
+  const put=(p,v)=>fetch(B+p+'.json',{method:'PUT',body:JSON.stringify(v),keepalive:true}).catch(()=>{});
+  const inc={'.sv':{increment:1}};
+  setTimeout(()=>{ put('/total/opens',inc); put('/days/'+d+'/opens',inc); put('/days/'+d+'/dev/'+id,true); put('/devices/'+id+'/last',now); if(isNew){ put('/devices/'+id+'/first',now); put('/total/devices',inc); } },4000);
+}catch(e){} })();
+</script>
+</body></html>
