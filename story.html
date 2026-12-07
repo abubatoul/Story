@@ -61,7 +61,7 @@ body.full .cam{border-radius:0}
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.22</div>
+<div id="ver">v0.23</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <audio id="au" preload="auto" playsinline></audio>
 <script>
@@ -75,6 +75,7 @@ fetch(dir+'story.json').then(r=>r.json()).then(d=>{D=d;N=d.segments.length;docum
 }).catch(()=>{st.innerHTML='<p style="padding:40px">تعذّر تحميل الحكاية</p>';});
 
 function show(j){if(j===cur||!S[j])return;const a=S[cur],b=S[j],fwd=j>cur;
+ const im=b.querySelector('img');if(im)im.src=im.src.split('#')[0]+'#t'+Date.now();
  S.forEach(x=>x.classList.remove('out','in'));
  if(fwd){b.classList.add('on');a.classList.remove('on');a.classList.add('out');a.addEventListener('animationend',()=>a.classList.remove('out'),{once:true});}
  else{b.classList.add('in');b.addEventListener('animationend',()=>{b.classList.remove('in');b.classList.add('on');a.classList.remove('on');},{once:true});}
