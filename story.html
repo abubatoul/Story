@@ -61,7 +61,7 @@ body.full .cam{border-radius:0}
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.21</div>
+<div id="ver">v0.22</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <audio id="au" preload="auto" playsinline></audio>
 <script>
@@ -70,7 +70,7 @@ const st=document.getElementById('st'),au=document.getElementById('au'),bar=docu
 let D,S=[],N=0,k=0,cur=0,playing=false,ended=false,gap;
 
 fetch(dir+'story.json').then(r=>r.json()).then(d=>{D=d;N=d.segments.length;document.title=d.title+' '+(d.subtitle||'')+' · حكايات قبل النوم';
- st.innerHTML=d.captions.map((c,i)=>`<div class="s${i?'':' on'}"><div class="ph"><div class="cam k${i%3}"><img src="${dir}scene${i}.svg" alt=""></div>${i?'':`<div class="ttl"><small>حكايات قبل النوم</small><b>${d.title}</b><span>${d.subtitle||''}</span></div>`}</div><p${i?'':' id="cvcap"'}>${c||'اضغط «استمع» لتبدأ الحكاية'}</p></div>`).join('');
+ st.innerHTML=d.captions.map((c,i)=>`<div class="s${i?'':' on'}"><div class="ph"><div class="cam k${i%3}"><img src="${dir}scene${i}.svg" alt=""></div>${i?'':`<div class="ttl"><small>حكايات قبل النوم</small><b${d.title.length>6?' style="font-size:clamp(40px,11.5vw,78px)"':''}>${d.title}</b><span>${d.subtitle||''}</span></div>`}</div><p${i?'':' id="cvcap"'}>${c||'اضغط «استمع» لتبدأ الحكاية'}</p></div>`).join('');
  S=[...st.querySelectorAll('.s')];load(0,true);
 }).catch(()=>{st.innerHTML='<p style="padding:40px">تعذّر تحميل الحكاية</p>';});
 
