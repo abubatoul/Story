@@ -24,16 +24,20 @@ h1{font-family:Marhey,-apple-system,sans-serif;font-size:clamp(34px,10vw,52px);m
 .soon{border:3px dashed #e3d6ca;background:#fffaf4;box-shadow:none;display:flex;flex-direction:column;justify-content:center;min-height:240px}
 .soon .m{font-size:46px}.soon h2{font-size:18px;margin:8px 0 4px}.soon p{margin:0;color:#a08f84;font-size:14px}
 #ver{font-size:11px;color:#cbbdb1;margin:0 0 16px}
+#mystars{display:inline-block;margin-top:10px;background:#fff;border-radius:20px;padding:6px 14px;font-size:15px;box-shadow:0 2px 8px #0001;color:#a86a1c}#mystars:empty{display:none}
+.cv .got{position:absolute;top:8px;left:8px;font-size:30px;filter:drop-shadow(0 2px 3px #0003);animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{transform:scale(1.15) rotate(8deg)}}
 </style></head><body>
-<div class="top"><div class="stars">✦ ☾ ✦</div><h1>حكايات قبل النوم</h1><p>حكايات بقيم جميلة، تحكيها لكم الجدة</p></div>
+<div class="top"><div class="stars">✦ ☾ ✦</div><h1>حكايات قبل النوم</h1><p>حكايات بقيم جميلة، تحكيها لكم الجدة</p><div id="mystars"></div></div>
 <div class="grid" id="grid"></div>
-<div id="ver">v0.23</div>
+<div id="ver">v0.24</div>
 <script>
 const g=document.getElementById('grid');
 const soon='<div class="card soon"><div class="m">🌙</div><h2>حكاية جديدة</h2><p>قريبًا…</p></div>';
+let ST={};try{ST=JSON.parse(localStorage.getItem('hk-stars')||'{}')}catch(e){}
 fetch('stories/list.json').then(r=>r.json()).then(list=>{
+ const n=list.filter(s=>ST[s.id]).length;document.getElementById('mystars').textContent=n?('⭐ نجومك: '+n+' من '+list.length):'';
  g.innerHTML=list.map(s=>{const [a,...b]=s.title.split(' ');return `<a class="card" href="story.html?id=${s.id}">
-  <div class="cv"><img src="stories/${s.id}/scene0.svg" alt=""><div class="t"><b>${a}</b><span>${b.join(' ')}</span></div></div>
+  <div class="cv"><img src="stories/${s.id}/scene0.svg" alt=""><div class="t"><b>${a}</b><span>${b.join(' ')}</span></div>${ST[s.id]?'<span class="got">⭐</span>':''}</div>
   <div class="meta"><h2>${s.title}</h2><span class="chip">${s.value}</span></div>
   <div class="mins">${s.mins} دقائق تقريبًا</div></a>`}).join('')+soon;
 }).catch(()=>{g.innerHTML='<p>تعذّر تحميل قائمة الحكايات</p>'+soon;});
