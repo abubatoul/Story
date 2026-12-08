@@ -159,6 +159,9 @@
 @keyframes tail{0%{transform:rotate(-8deg)}100%{transform:rotate(10deg)}}
 .lamp{animation:lamp 3s ease-in-out infinite alternate}
 @keyframes lamp{0%{opacity:.55}100%{opacity:1}}
+.walkin,.runL,.flyin,.trudge,.roll,.rollspin,.lead{animation-iteration-count:1!important;animation-fill-mode:both!important}
+.trudge{animation-duration:5s!important;animation-timing-function:ease-out!important}
+.step{animation-iteration-count:7!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style><style>
 .bfx{animation:bfx 15s linear infinite}
