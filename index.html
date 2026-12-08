@@ -29,12 +29,12 @@ h1{font-family:Marhey,-apple-system,sans-serif;font-size:clamp(34px,10vw,52px);m
 </style></head><body>
 <div class="top"><div class="stars">✦ ☾ ✦</div><h1>حكايات قبل النوم</h1><p>حكايات بقيم جميلة، تحكيها لكم الجدة</p><div id="mystars"></div></div>
 <div class="grid" id="grid"></div>
-<div id="ver">v0.25</div>
+<div id="ver">v0.26</div>
 <script>
 const g=document.getElementById('grid');
 const soon='<div class="card soon"><div class="m">🌙</div><h2>حكاية جديدة</h2><p>قريبًا…</p></div>';
 let ST={};try{ST=JSON.parse(localStorage.getItem('hk-stars')||'{}')}catch(e){}
-fetch('stories/list.json').then(r=>r.json()).then(list=>{
+fetch('stories/list.json',{cache:'no-cache'}).then(r=>r.json()).then(list=>{
  const n=list.filter(s=>ST[s.id]).length;document.getElementById('mystars').textContent=n?('⭐ نجومك: '+n+' من '+list.length):'';
  g.innerHTML=list.map(s=>{const [a,...b]=s.title.split(' ');return `<a class="card" href="story.html?id=${s.id}">
   <div class="cv"><img src="stories/${s.id}/scene0.svg" alt=""><div class="t"><b>${a}</b><span>${b.join(' ')}</span></div>${ST[s.id]?'<span class="got">⭐</span>':''}</div>

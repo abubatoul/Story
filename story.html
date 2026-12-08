@@ -83,7 +83,7 @@ body.full #fs.hide{opacity:0;pointer-events:none}
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.25</div>
+<div id="ver">v0.26</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -109,10 +109,10 @@ snd.onclick=()=>{sndOn=!sndOn;snd.textContent=sndOn?'🔊':'🔇';try{localStora
  if(!sndOn){music(false);fadeStop(ambSrc,.3);ambSrc=null;ambName=''}else if(playing){music(true);ambient(D&&D.amb&&D.amb[cur])}};
 
 /* ---------- load story ---------- */
-fetch(dir+'story.json').then(r=>r.json()).then(async d=>{D=d;N=d.segments.length;document.title=d.title+' '+(d.subtitle||'')+' · حكايات قبل النوم';
+fetch(dir+'story.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{D=d;N=d.segments.length;document.title=d.title+' '+(d.subtitle||'')+' · حكايات قبل النوم';
  st.innerHTML=d.captions.map((c,i)=>`<div class="s${i?'':' on'}"><div class="ph"><div class="cam k${i%3}"><div class="sv"></div></div>${i?'':`<div class="ttl"><small>حكايات قبل النوم</small><b${d.title.length>6?' style="font-size:clamp(40px,11.5vw,78px)"':''}>${d.title}</b><span>${d.subtitle||''}</span></div>`}</div><p${i?'':' id="cvcap"'}>${c||'اضغط «استمع» لتبدأ الحكاية'}</p></div>`).join('');
  S=[...st.querySelectorAll('.s')];
- SV=d.captions.map((c,i)=>fetch(dir+'scene'+i+'.svg').then(r=>r.text()).catch(()=>`<img src="${dir}scene${i}.svg" style="width:100%">`));
+ SV=d.captions.map((c,i)=>fetch(dir+'scene'+i+'.svg',{cache:'no-cache'}).then(r=>r.text()).catch(()=>`<img src="${dir}scene${i}.svg" style="width:100%">`));
  put(0);load(0,true);
  SV.forEach(p=>p.catch(()=>{}));
 }).catch(()=>{st.innerHTML='<p style="padding:40px">تعذّر تحميل الحكاية</p>';});
