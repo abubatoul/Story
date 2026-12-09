@@ -83,7 +83,7 @@ body.full #fs.hide{opacity:0;pointer-events:none}
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.26</div>
+<div id="ver">v0.27</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -133,7 +133,12 @@ au.onerror=()=>{if(playing)skip();};
 au.ontimeupdate=()=>{if(!D)return;const c=D.segments[k].cue;if(c&&au.currentTime>=c[0]&&cur!==c[1])show(c[1]);
  (D.sfx||[]).forEach((x,i)=>{if(x.seg===k&&!fired.has(i)&&au.currentTime>=x.t){fired.add(i);play(x.s,.6)}});
  if(au.duration)bar.style.width=((k+au.currentTime/au.duration)/N*100)+'%';};
-function start(){ac();playing=true;pl.textContent='⏸ إيقاف';music(true);ambient(D.amb&&D.amb[cur]);au.play().catch(skip);}
+const GV=new Audio();GV.preload='auto';let gvOk=false;
+function gvUnlock(){if(gvOk)return;gvOk=true;GV.src='q-intro.mp3';GV.muted=true;GV.play().then(()=>{GV.pause();GV.currentTime=0;GV.muted=false}).catch(()=>{GV.muted=false})}
+const QV={intro:['q-intro.mp3','q-intro2.mp3'],yes:['q-yes.mp3'],no:['q-no.mp3']};let qLast='';
+function pick(k){const a=QV[k];let f=a[Math.floor(Math.random()*a.length)];if(a.length>1&&f===qLast)f=a[(a.indexOf(f)+1)%a.length];qLast=f;return f}
+function say(f,d){GV.pause();setTimeout(()=>{GV.muted=false;GV.src=f;GV.currentTime=0;GV.play().catch(()=>{})},d||0)}
+function start(){gvUnlock();ac();playing=true;pl.textContent='⏸ إيقاف';music(true);ambient(D.amb&&D.amb[cur]);au.play().catch(skip);}
 function stop(){playing=false;au.pause();clearTimeout(gap);pl.textContent='▶ استمع';music(false);ambient('');}
 pl.onclick=()=>{if(!D)return;const cc=document.getElementById('cvcap');if(cc)cc.textContent=D.intro||'';
  if(ended){ended=false;load(0);}
@@ -161,13 +166,13 @@ function openQuiz(){if(!D||!D.quiz)return;const Q=D.quiz;document.getElementById
  bs.style.display='none';qm.textContent='';
  const opts=[...Q.a].sort(()=>Math.random()-.5);
  qa.innerHTML=opts.map((o,i)=>`<button class="qo" data-ok="${o.ok?1:0}" type="button"><img src="${dir}scene${o.img}.svg" alt=""><span>${o.t}</span></button>`).join('');
- document.getElementById('quiz').classList.add('show');}
+ document.getElementById('quiz').classList.add('show');say(pick('intro'),400);}
 qa.addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)return;ac();
- if(b.dataset.ok==='1'){b.classList.add('ok');play('chime',.6);setTimeout(()=>play('star',.5),500);bs.style.display='block';
+ if(b.dataset.ok==='1'){b.classList.add('ok');say(pick('yes'),350);play('chime',.6);setTimeout(()=>play('star',.5),500);bs.style.display='block';
   const had=stars()[id];const s=stars();s[id]=1;try{localStorage.setItem('hk-stars',JSON.stringify(s))}catch(e){}
   qm.textContent=had?'أحسنت! 🌟 جوابك صحيح':'أحسنت! حصلت على نجمة ⭐';}
- else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');play('nope',.5);qm.textContent='حاول مرة ثانية 🤍';}});
-qr.onclick=()=>{document.getElementById('quiz').classList.remove('show');ended=false;load(0);start();};
+ else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');play('nope',.5);say(pick('no'),300);qm.textContent='حاول مرة ثانية 🤍';}});
+qr.onclick=()=>{GV.pause();document.getElementById('quiz').classList.remove('show');ended=false;load(0);start();};
 
 /* ---------- full screen ---------- */
 const fsb=document.getElementById('fs');let hideT,autoFull=false;
