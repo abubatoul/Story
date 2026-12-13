@@ -58,7 +58,9 @@ body.full #fs.hide{opacity:0;pointer-events:none}
  body.full #fs{bottom:auto;top:calc(10px + env(safe-area-inset-top));left:auto;right:calc(14px + env(safe-area-inset-right));transform:none}
 }
 /* interactive (hero) */
-.ia .sv{animation:none!important}
+.ia .s.on .cam .sv,.ia .s.out .cam .sv{animation:kbi 14s ease-in-out infinite alternate!important;transform-origin:50% 55%}
+@keyframes kbi{from{transform:scale(1)}to{transform:scale(1.07)}}
+.ia .s:first-child .sv{animation:none!important}
 #hero{position:fixed;inset:0;z-index:21;background:#2a2436cc;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #hero.show{display:flex}
 #hero input{font:inherit;font-size:22px;width:100%;max-width:320px;text-align:center;border:3px solid #f3d9b5;border-radius:16px;padding:10px;margin:6px 0 14px;background:#fff;color:#5b4a42}
@@ -99,7 +101,7 @@ body.wait #tapme{display:block}body.wait #hint{display:none}
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.28</div>
+<div id="ver">v0.30</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -150,11 +152,11 @@ function show(j){if(j===cur||!S[j])return;const a=S[cur],b=S[j],fwd=j>cur;
  else{b.classList.add('in');b.addEventListener('animationend',()=>{b.classList.remove('in');b.classList.add('on');a.classList.remove('on');clear()},{once:true});}
  cur=j;ambient(D.amb&&D.amb[j]);}
 function load(i,noShow){k=(i+N)%N;fired=new Set();if(!noShow)show(D.segments[k].s);bar.style.width=(k/N*100)+'%';au.src=dir+A(D.segments[k].a);unwait();FB.pause();busy=false;miss=0;reveal(!!D.segments[k].reveal);}
-function next(){clearTimeout(gap);if(k===N-1){playing=false;ended=true;pl.textContent='↺ أعد الحكاية';syncF();music(false);ambient('');if(D.interactive){const s=stars();s[id]=1;try{localStorage.setItem('hk-stars',JSON.stringify(s))}catch(e){}}setTimeout(openQuiz,1200);return;}load(k+1);if(playing)au.play().catch(skip);}
+function next(){clearTimeout(gap);if(k===N-1){playing=false;ended=true;pl.textContent='↺ أعد الحكاية';syncF();music(false);ambient('');setTimeout(openQuiz,1200);return;}load(k+1);if(playing)au.play().catch(skip);}
 function skip(){clearTimeout(gap);gap=setTimeout(next,2500);}
 au.onended=()=>{const g=D.segments[k];if(g.tap){waitTap()}else gap=setTimeout(next,700)};
 au.onerror=()=>{if(playing)skip();};
-au.ontimeupdate=()=>{if(!D)return;const c=D.segments[k].cue;if(c&&au.currentTime>=c[0]&&cur!==c[1])show(c[1]);
+au.ontimeupdate=()=>{if(!D)return;const c=D.segments[k].cue;if(c){const L=Array.isArray(c[0])?c:[c];let to=null;L.forEach(x=>{if(au.currentTime>=x[0])to=x[1]});if(to!==null&&cur!==to)show(to);}
  (D.sfx||[]).forEach((x,i)=>{if(x.seg===k&&!fired.has(i)&&au.currentTime>=x.t){fired.add(i);play(x.s,.6)}});
  if(au.duration)bar.style.width=((k+au.currentTime/au.duration)/N*100)+'%';};
 const GV=new Audio();GV.preload='auto';let gvOk=false;
@@ -172,7 +174,7 @@ nx.onclick=()=>jump(1);pv.onclick=()=>jump(-1);
 nt.onclick=()=>{const n=document.body.classList.toggle('night');nt.textContent=n?'☀️ إظهار الصور':'🌙 وضع النوم'};
 
 /* ---------- tap to interact ---------- */
-const TAPS={rabbit:'boing',bear:'boing',squirrel:'giggle',turtle:'pop',bird:'sparkle',chick:'pop',bee:'buzz'};
+const TAPS={cat:'giggle',granny:'sparkle',rabbit:'boing',bear:'boing',squirrel:'giggle',turtle:'pop',bird:'sparkle',chick:'pop',bee:'buzz'};
 const FX=['✨','💖','⭐','🌸','💫'];
 st.addEventListener('click',e=>{
  if(document.body.classList.contains('full'))peek();
