@@ -25,6 +25,7 @@ h1{font-family:Marhey,-apple-system,sans-serif;font-size:21px;margin:0;font-weig
 @keyframes kb2{from{transform:scale(1.16) translate(-3%,2%)}to{transform:scale(1.04) translate(2%,-1%)}}
 .s:first-child .sv{animation:none!important}
 .ch{cursor:pointer}
+.card.shk{transform-box:fill-box;transform-origin:50% 50%;animation:shk .5s ease-in-out}@keyframes shk{0%,100%{transform:none}20%{transform:translateX(-9px) rotate(-4deg)}40%{transform:translateX(9px) rotate(4deg)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
 .ch.tapped{transform-box:fill-box;transform-origin:50% 100%;animation:tapj .7s ease-out}
 @keyframes tapj{0%{transform:translateY(0)}30%{transform:translateY(-45px) scale(1.06)}60%{transform:translateY(0) scale(1.08,.92)}80%{transform:scale(.97,1.03)}100%{transform:none}}
 .fx{position:absolute;pointer-events:none;font-size:28px;z-index:6;animation:fx 1s ease-out forwards}
@@ -104,7 +105,7 @@ body.wait #tapme{display:block}body.wait #hint{display:none}
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.32</div>
+<div id="ver">v0.33</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -211,7 +212,7 @@ function tapAnswer(e,sv){if(busy)return;clearTimeout(idleT);
  if(ok){unwait();ok.classList.remove('hint');f.textContent='⭐';play('chime',.6);setTimeout(()=>play('star',.5),400);
   bubble('شكرًا يا '+(HERO.name||(HERO.g==='m'?'بطلي':'بطلتي'))+' 💖');
   fb('14{g}.mp3',()=>{gap=setTimeout(next,500)});}
- else{miss++;f.textContent='🤍';play('nope',.45);
+ else{miss++;f.textContent='🤍';play('nope',.45);const cw=e.target.closest('.card');if(cw){cw.classList.remove('shk');void cw.getBoundingClientRect();cw.classList.add('shk');setTimeout(()=>cw.classList.remove('shk'),600)}
   if(miss===1)fb('15{g}.mp3',()=>{if(waiting)waitTap()});else giveHint();}
  st.appendChild(f);setTimeout(()=>f.remove(),1000);}
 
