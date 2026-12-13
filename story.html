@@ -74,6 +74,9 @@ body.full #fs.hide{opacity:0;pointer-events:none}
 #tapme{display:none;font-size:16px;color:#e98aa4;margin:4px 0 0;animation:tw2 1.2s ease-in-out infinite}
 body.wait #tapme{display:block}body.wait #hint{display:none}
 @keyframes tw2{50%{opacity:.4}}
+/* call before the quiz */
+.qcall{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;background:#fff;border-radius:26px;padding:14px 26px;font-family:Marhey,-apple-system,sans-serif;font-size:clamp(26px,8vw,40px);color:#f2a93b;box-shadow:0 10px 30px #0004;white-space:nowrap;animation:qcall 1.7s ease-out both}
+@keyframes qcall{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(4deg);opacity:1}40%{transform:translate(-50%,-50%) scale(.95) rotate(-2deg)}55%,85%{transform:translate(-50%,-50%) scale(1.05)}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 /* quiz */
 #quiz{position:fixed;inset:0;z-index:20;background:#2a2436cc;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #quiz.show{display:flex}
@@ -101,7 +104,7 @@ body.wait #tapme{display:block}body.wait #hint{display:none}
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.31</div>
+<div id="ver">v0.32</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -152,7 +155,7 @@ function show(j){if(j===cur||!S[j])return;const a=S[cur],b=S[j],fwd=j>cur;
  else{b.classList.add('in');b.addEventListener('animationend',()=>{b.classList.remove('in');b.classList.add('on');a.classList.remove('on');clear()},{once:true});}
  cur=j;ambient(D.amb&&D.amb[j]);}
 function load(i,noShow){k=(i+N)%N;fired=new Set();if(!noShow)show(D.segments[k].s);bar.style.width=(k/N*100)+'%';au.src=dir+A(D.segments[k].a);unwait();FB.pause();busy=false;miss=0;reveal(!!D.segments[k].reveal);}
-function next(){clearTimeout(gap);if(k===N-1){playing=false;ended=true;pl.textContent='↺ أعد الحكاية';syncF();music(false);ambient('');setTimeout(openQuiz,1200);return;}load(k+1);if(playing)au.play().catch(skip);}
+function next(){clearTimeout(gap);if(k===N-1){playing=false;ended=true;pl.textContent='↺ أعد الحكاية';syncF();music(false);ambient('');setTimeout(quizCall,700);return;}load(k+1);if(playing)au.play().catch(skip);}
 function skip(){clearTimeout(gap);gap=setTimeout(next,2500);}
 au.onended=()=>{const g=D.segments[k];if(g.tap){waitTap()}else gap=setTimeout(next,700)};
 au.onerror=()=>{if(playing)skip();};
@@ -214,6 +217,13 @@ function tapAnswer(e,sv){if(busy)return;clearTimeout(idleT);
 
 /* ---------- quiz + stars ---------- */
 function stars(){try{return JSON.parse(localStorage.getItem('hk-stars')||'{}')}catch(e){return{}}}
+let gnPending=false;
+function playGN(){gnPending=false;if(D&&D.gn)say(dir+D.gn,350);}
+GV.addEventListener('ended',()=>{if(gnPending)playGN();});
+function quizCall(){if(!D)return;if(!D.quiz){playGN();return}
+ play('chime',.7);setTimeout(()=>play('star',.6),450);
+ const c=document.createElement('div');c.className='qcall';c.textContent='⭐ سؤال الجدة!';st.appendChild(c);
+ setTimeout(()=>{c.remove();openQuiz()},1700);}
 function openQuiz(){if(!D||!D.quiz)return;const Q=D.quiz;document.getElementById('qq').textContent=Q.q;
  bs.style.display='none';qm.textContent='';
  const opts=[...Q.a].sort(()=>Math.random()-.5);
@@ -221,7 +231,7 @@ function openQuiz(){if(!D||!D.quiz)return;const Q=D.quiz;document.getElementById
  document.getElementById('quiz').classList.add('show');say(pick('intro'),400);}
 qa.addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)return;ac();
  const Qz=D.quiz,fem=D.interactive&&HERO.g==='f';
- if(b.dataset.ok==='1'){b.classList.add('ok');say(Qz.yes?dir+A(Qz.yes):pick('yes'),350);play('chime',.6);setTimeout(()=>play('star',.5),500);bs.style.display='block';
+ if(b.dataset.ok==='1'){if(!b.classList.contains('ok')&&D.gn)gnPending=true;b.classList.add('ok');say(Qz.yes?dir+A(Qz.yes):pick('yes'),350);play('chime',.6);setTimeout(()=>play('star',.5),500);bs.style.display='block';
   const had=stars()[id];const s=stars();s[id]=1;try{localStorage.setItem('hk-stars',JSON.stringify(s))}catch(e){}
   qm.textContent=fem?(had?'أحسنتِ! 🌟 جوابكِ صحيح':'أحسنتِ! حصلتِ على نجمة ⭐'):(had?'أحسنت! 🌟 جوابك صحيح':'أحسنت! حصلت على نجمة ⭐');}
  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');play('nope',.5);say(Qz.no?dir+A(Qz.no):pick('no'),300);qm.textContent=fem?'حاولي مرة ثانية 🤍':'حاول مرة ثانية 🤍';}});
