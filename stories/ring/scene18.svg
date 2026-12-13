@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#cfe9f7"/><stop offset="1" stop-color="#fdf6e9"/></linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4a5390"/><stop offset="1" stop-color="#8f8cc4"/></linearGradient>
+<linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fdf1e2"/><stop offset="1" stop-color="#f8e3cc"/></linearGradient>
+<linearGradient id="roomEve" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#efe1f0"/><stop offset="1" stop-color="#f6e2d4"/></linearGradient>
+<linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f2a93b"/></linearGradient>
+<radialGradient id="sunG"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffd76a"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff8d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d8" stop-opacity="0"/></radialGradient>
+<style>
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.ear{transform-box:fill-box;transform-origin:50% 100%;animation:ear 6s ease-in-out infinite}
+@keyframes ear{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-5deg)}95%{transform:rotate(4deg)}}
+.drift{animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.hb{transform-box:fill-box;transform-origin:center;animation:hb 2.2s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.12)}}
+.fl{animation:fl 3.2s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translate(0,0)}25%{transform:translate(9px,-6px)}50%{transform:translate(0,-11px)}75%{transform:translate(-9px,-4px)}}
+.rain{animation:rain 1s linear infinite}
+@keyframes rain{0%{transform:translateY(-18px);opacity:0}25%{opacity:.95}100%{transform:translateY(36px);opacity:0}}
+.drop{animation:drop .9s linear infinite}
+@keyframes drop{0%{transform:translateY(-8px);opacity:1}100%{transform:translateY(16px);opacity:0}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.zz{animation:zz 3s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translateY(10px)}30%,70%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+.shake{animation:shake .35s linear infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.a{transform-box:fill-box;transform-origin:50% 100%}
+.hop{animation:hop 1.3s cubic-bezier(.3,0,.5,1) infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.04,.96)}12%{transform:translateY(0) scale(1)}45%{transform:translateY(-46px) scale(.97,1.04)}80%{transform:translateY(0) scale(1)}}
+.hop2{animation:hop 1.3s cubic-bezier(.3,0,.5,1) infinite;animation-delay:-.45s}
+.hop3{animation:hop 1.3s cubic-bezier(.3,0,.5,1) infinite;animation-delay:-.9s}
+.jump{animation:jump 1s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-60px) rotate(-4deg)}60%{transform:translateY(-60px) rotate(4deg)}}
+.bounce{animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1.15,.85);animation-timing-function:ease-out}50%{transform:translateY(-110px) scale(.95,1.05);animation-timing-function:ease-in}}
+.sway2{animation:sway2 2.4s ease-in-out infinite}
+@keyframes sway2{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.rock{animation:rock .7s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.tug{animation:tug .9s ease-in-out infinite}
+@keyframes tug{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+.bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.stomp{animation:stomp .5s ease-in-out infinite}
+@keyframes stomp{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.sob{animation:sob .6s ease-in-out infinite}
+@keyframes sob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(4px) scale(1.03,.97)}}
+.walkin{animation:walkin 6s ease-out infinite}
+@keyframes walkin{0%{transform:translateX(-230px)}55%,100%{transform:translateX(0)}}
+.step{animation:step .5s ease-in-out infinite}
+@keyframes step{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hug{transform-origin:50% 100%;animation:hug 2s ease-in-out infinite}
+@keyframes hug{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.breathe{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.08)}}
+.shiver{animation:shiver .14s linear infinite}
+@keyframes shiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tilt{transform-origin:70% 60%;animation:tilt 2.2s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-14deg)}}
+.nod{transform-origin:70% 100%;animation:nod 2.6s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-6px)}}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 4s ease-out infinite}
+@keyframes grow{0%{transform:scale(.1)}45%,100%{transform:scale(1)}}
+.pop{animation:pop 2.4s ease-out infinite}
+@keyframes pop{0%{transform:translateY(90px) rotate(0)}35%{transform:translateY(-40px) rotate(-8deg)}55%,100%{transform:translateY(0) rotate(0)}}
+.wiggle{transform-origin:50% 0%;animation:sway2 1.6s ease-in-out infinite}
+.rise{animation:rise 7s ease-in-out infinite}
+@keyframes rise{0%{transform:translate(-30px,120px)}60%,100%{transform:translate(0,0)}}
+.dirt{animation:dirt .8s ease-out infinite}
+@keyframes dirt{0%{transform:translate(0,30px);opacity:0}30%{opacity:1}100%{transform:translate(0,-30px);opacity:0}}
+.pat{transform-origin:100% 100%;animation:pat .9s ease-in-out infinite}
+@keyframes pat{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+.dash{animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+.burst{transform-box:fill-box;transform-origin:center;animation:burst .8s ease-out infinite}
+@keyframes burst{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.dot{animation:dot 1.2s infinite}
+@keyframes dot{0%,100%{opacity:.2}50%{opacity:1}}
+.num{transform-box:fill-box;transform-origin:center;animation:num 2.7s infinite}
+@keyframes num{0%,5%{opacity:0;transform:scale(.3)}15%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.fall{animation:fall 7s linear infinite}
+@keyframes fall{0%{transform:translate(0,-60px) rotate(0);opacity:0}8%{opacity:1}50%{transform:translate(-50px,300px) rotate(200deg)}100%{transform:translate(20px,660px) rotate(420deg);opacity:.9}}
+.snow{animation:snow 8s linear infinite}
+@keyframes snow{0%{transform:translate(0,-40px);opacity:0}10%{opacity:1}50%{transform:translate(18px,300px)}100%{transform:translate(-10px,650px);opacity:.9}}
+.rainx{animation:rainx .7s linear infinite}
+@keyframes rainx{0%{transform:translate(0,-60px)}100%{transform:translate(-30px,120px)}}
+.flash{animation:flash 3.4s infinite}
+@keyframes flash{0%,86%,100%{opacity:0}88%,92%{opacity:1}90%{opacity:.2}}
+.skyflash{animation:skyflash 3.4s infinite}
+@keyframes skyflash{0%,86%,100%{opacity:0}88%,92%{opacity:.35}}
+.gust{transform-box:fill-box;transform-origin:50% 100%;animation:gust 1.4s ease-in-out infinite}
+@keyframes gust{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
+.peck{transform-box:fill-box;transform-origin:50% 100%;animation:peck .5s ease-in-out infinite}
+@keyframes peck{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg) translateY(4px)}}
+.wave{transform-box:fill-box;transform-origin:0% 50%;animation:wave 1s ease-out infinite}
+@keyframes wave{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.runL{animation:runL 5s ease-out infinite}
+@keyframes runL{0%{transform:translateX(330px)}50%,100%{transform:translateX(0)}}
+.pop3{transform-box:fill-box;transform-origin:50% 100%;animation:pop3 4s infinite}
+@keyframes pop3{0%,8%{transform:scale(0)}18%,85%{transform:scale(1)}100%{transform:scale(0)}}
+.flyin{animation:flyin 5s ease-out infinite}
+@keyframes flyin{0%{transform:translate(-260px,-160px)}45%,100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.wingf{transform-box:fill-box;transform-origin:50% 100%;animation:wingf .12s linear infinite alternate}
+@keyframes wingf{0%{transform:scaleY(1)}100%{transform:scaleY(.35)}}
+.hover{animation:hover 1.4s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-14px)}}
+.zigzag{animation:zigzag 6s ease-in-out infinite}
+@keyframes zigzag{0%{transform:translate(-220px,40px)}25%{transform:translate(-90px,-50px)}50%{transform:translate(20px,30px)}75%{transform:translate(140px,-40px)}100%{transform:translate(-220px,40px)}}
+.carry{animation:carry 5s linear infinite}
+@keyframes carry{0%{transform:translate(-120px,60px)}100%{transform:translate(380px,-120px)}}
+.drip{transform-box:fill-box;transform-origin:50% 0;animation:drip 2.4s ease-in infinite}
+@keyframes drip{0%{transform:scaleY(.2)}70%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.rumble{animation:rumble .25s linear infinite}
+@keyframes rumble{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}75%{transform:translate(3px,-1px)}}
+.note{animation:note 2.6s ease-out infinite}
+@keyframes note{0%{transform:translate(0,10px);opacity:0}25%{opacity:1}100%{transform:translate(30px,-60px);opacity:0}}
+.sunarc{transform-box:view-box;transform-origin:400px 520px;animation:sunarc 6s linear infinite}
+@keyframes sunarc{0%{transform:rotate(-80deg)}100%{transform:rotate(80deg)}}
+.moonarc{transform-box:view-box;transform-origin:400px 520px;animation:sunarc 6s linear infinite;animation-delay:-3s}
+.fill{transform-box:fill-box;transform-origin:50% 100%;animation:fill 6s ease-in-out infinite}
+@keyframes fill{0%{transform:scaleY(.1)}80%,100%{transform:scaleY(1)}}
+.yawn{transform-box:fill-box;transform-origin:50% 100%;animation:yawn 3s ease-in-out infinite}
+@keyframes yawn{0%,100%{transform:scale(1,1)}40%,60%{transform:scale(1.06,1.1) rotate(-3deg)}}
+.trudge{animation:trudge 7s linear infinite}
+@keyframes trudge{0%{transform:translateX(-260px)}100%{transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.drive{animation:drive 6s linear infinite}
+@keyframes drive{0%{transform:translateX(-360px)}100%{transform:translateX(1100px)}}
+.drive2{animation:drive2 9s linear infinite;animation-delay:-4s}
+@keyframes drive2{0%{transform:translateX(1100px)}100%{transform:translateX(-360px)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.roll{animation:roll 4s ease-in infinite}
+@keyframes roll{0%{transform:translateX(0)}60%,100%{transform:translateX(330px)}}
+.rollspin{transform-box:fill-box;transform-origin:center;animation:rollspin 4s ease-in infinite}
+@keyframes rollspin{0%{transform:rotate(0)}60%,100%{transform:rotate(900deg)}}
+.tossL{animation:toss 1.6s ease-in-out infinite}
+@keyframes toss{0%,100%{transform:translate(0,0)}25%{transform:translate(90px,-120px)}50%{transform:translate(180px,0)}75%{transform:translate(90px,-120px)}}
+.lead{animation:lead 6s ease-out 1 both}
+@keyframes lead{0%{transform:translateX(-300px)}100%{transform:translateX(0)}}
+.tail{transform-box:fill-box;transform-origin:0% 100%;animation:tail 1.2s ease-in-out infinite alternate}
+@keyframes tail{0%{transform:rotate(-8deg)}100%{transform:rotate(10deg)}}
+.lamp{animation:lamp 3s ease-in-out infinite alternate}
+@keyframes lamp{0%{opacity:.55}100%{opacity:1}}
+.walkin,.runL,.flyin,.trudge,.roll,.rollspin,.lead{animation-iteration-count:1!important;animation-fill-mode:both!important}
+.trudge{animation-duration:5s!important;animation-timing-function:ease-out!important}
+.step{animation-iteration-count:7!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.bfx{animation:bfx 15s linear infinite}
+@keyframes bfx{0%{transform:translateX(-80px)}100%{transform:translateX(900px)}}
+.bfx2{animation:bfx2 19s linear infinite}
+@keyframes bfx2{0%{transform:translateX(900px)}100%{transform:translateX(-80px)}}
+.bfy{animation:bfy 1.6s ease-in-out infinite alternate}
+@keyframes bfy{0%{transform:translateY(-22px)}100%{transform:translateY(22px)}}
+.wing{transform-box:fill-box;transform-origin:50% 50%;animation:wing .22s ease-in-out infinite alternate}
+@keyframes wing{0%{transform:scaleX(1)}100%{transform:scaleX(.25)}}
+.bird{animation:bird 13s linear infinite}
+@keyframes bird{0%{transform:translate(-60px,20px)}100%{transform:translate(880px,-30px)}}
+.flap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .35s ease-in-out infinite alternate}
+@keyframes flap{0%{transform:scaleY(1)}100%{transform:scaleY(-.6)}}
+.petal{animation:petal 9s linear infinite}
+@keyframes petal{0%{transform:translate(0,-40px) rotate(0);opacity:0}10%{opacity:.95}100%{transform:translate(-160px,640px) rotate(540deg);opacity:.9}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<linearGradient id="eveRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e4f0"/><stop offset="1" stop-color="#f9e6d3"/></linearGradient>
+<linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4886"/><stop offset="1" stop-color="#9b93c9"/></linearGradient>
+<linearGradient id="kitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4ee"/><stop offset="1" stop-color="#f6efe0"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".5" stop-color="#f6c443"/><stop offset="1" stop-color="#d99a1e"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#fff4c9" stop-opacity=".85"/><stop offset="1" stop-color="#fff4c9" stop-opacity="0"/></radialGradient>
+<style>
+.bulb{animation:bulb 2.4s ease-in-out infinite}
+@keyframes bulb{0%,100%{opacity:1}50%{opacity:.45}}
+.tail{transform-box:fill-box;transform-origin:0% 100%;animation:tail 1.8s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+.ff{animation:ff 5s ease-in-out infinite}
+@keyframes ff{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(14px,-18px);opacity:1}}
+.tap{cursor:pointer}
+.wave{transform-box:fill-box;transform-origin:50% 100%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.breath{transform-box:fill-box;transform-origin:50% 100%;animation:breath 3.4s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.03)}}
+.bob{transform-box:fill-box;transform-origin:50% 100%;animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg) translateY(-2px)}}
+.enterR{animation:enterR 2.2s ease-out 1 both}
+@keyframes enterR{0%{transform:translateX(320px)}70%{transform:translateX(-8px)}100%{transform:none}}
+.hopin{animation:hopin 1.6s ease-out 1 both}
+@keyframes hopin{0%{transform:translate(220px,0)}20%{transform:translate(170px,-60px)}40%{transform:translate(110px,0)}60%{transform:translate(55px,-45px)}80%{transform:translate(0,0)}90%{transform:translate(0,-10px)}100%{transform:none}}
+.popin{transform-box:fill-box;transform-origin:50% 100%;animation:popin .9s ease-out 1 both}
+@keyframes popin{0%{transform:translateY(40px) scale(.3);opacity:0}60%{transform:translateY(-14px) scale(1.08);opacity:1}100%{transform:none}}
+.steam{animation:steam 3s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translate(6px,-26px)}}
+.hint{animation:hint 1s ease-in-out infinite}
+@keyframes hint{0%,100%{filter:drop-shadow(0 0 0 #fff6b0)}50%{filter:drop-shadow(0 0 14px #fff6b0) brightness(1.25)}}
+</style>
+</defs><rect width="800" height="600" fill="url(#nightSky)"/><g transform="translate(205,140) scale(0.5815006919733355)"><path class="tw" style="animation-delay:-1.0036791095025002s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(222,516) scale(0.5698657149293432)"><path class="tw" style="animation-delay:-0.548922422821206s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(322,484) scale(0.6603975500359058)"><path class="tw" style="animation-delay:-0.5883538407191842s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(728,135) scale(0.4635533502901872)"><path class="tw" style="animation-delay:-2.0244617111037253s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(198,255) scale(0.4091598472229306)"><path class="tw" style="animation-delay:-0.6006771266793985s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(394,534) scale(0.42065432543814013)"><path class="tw" style="animation-delay:-2.032815051639694s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(525,236) scale(0.6007016588347576)"><path class="tw" style="animation-delay:-0.7949874849616644s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(370,430) scale(0.4271541872630128)"><path class="tw" style="animation-delay:-2.181312793625764s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(570,369) scale(0.5577118963049547)"><path class="tw" style="animation-delay:-1.580207331601124s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(296,325) scale(0.5431474893554342)"><path class="tw" style="animation-delay:-0.8439803677217269s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(601,527) scale(0.4008208041907219)"><path class="tw" style="animation-delay:-2.05180187063114s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(666,179) scale(0.4164471259146423)"><path class="tw" style="animation-delay:-1.9417447526658953s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(467,149) scale(0.4924532549807282)"><path class="tw" style="animation-delay:-1.4410224834175476s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(123,221) scale(0.5559328369110291)"><path class="tw" style="animation-delay:-1.6026365349603964s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(367,572) scale(0.5142663365679956)"><path class="tw" style="animation-delay:-1.47502280357283s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(509,170) scale(0.5213249979734035)"><path class="tw" style="animation-delay:-0.7487017135689139s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(114,571) scale(0.4733512727272001)"><path class="tw" style="animation-delay:-2.797382173918716s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(664,417) scale(0.6272574451013755)"><path class="tw" style="animation-delay:-2.454129461929214s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(717,554) scale(0.352208661993271)"><path class="tw" style="animation-delay:-2.96807608305436s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(725,104) scale(0.517436360493823)"><path class="tw" style="animation-delay:-2.4515825227963832s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(205,409) scale(0.495683277735385)"><path class="tw" style="animation-delay:-0.8126489976218669s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(426,384) scale(0.40023548392546426)"><path class="tw" style="animation-delay:-1.0154004632734663s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(645,323) scale(0.6693839035490137)"><path class="tw" style="animation-delay:-1.3017167596748238s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(735,569) scale(0.6522494625772861)"><path class="tw" style="animation-delay:-2.6958893218181066s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(453,164) scale(0.6189703170730045)"><path class="tw" style="animation-delay:-1.8461941869280811s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(687,451) scale(0.35199807308648895)"><path class="tw" style="animation-delay:-1.6687584346233417s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(489,576) scale(0.38542249801055906)"><path class="tw" style="animation-delay:-2.30600438133713s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(283,447) scale(0.6099759190631681)"><path class="tw" style="animation-delay:-1.4389041202615878s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(591,498) scale(0.6540846842926973)"><path class="tw" style="animation-delay:-2.5086260112258305s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(174,245) scale(0.4102531049317642)"><path class="tw" style="animation-delay:-2.3535899112195926s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(600,150)"><circle cx="0" cy="0" r="114" fill="url(#glow)"/><path d="M21.0 -56.4 A60 60 0 1 0 21.0 56.4 A57.0 57.0 0 0 1 21.0 -56.4z" fill="#fff3b8"/></g><ellipse cx="380" cy="470" rx="230" ry="90" fill="#e86a6a"/><ellipse cx="380" cy="455" rx="210" ry="70" fill="#f08080"/><g class="ch" data-ch="cat"><g class="breath"><ellipse cx="380" cy="430" rx="120" ry="60" fill="#f6a95c"/><path d="M300 420 q20 -30 40 0 M360 410 q20 -30 40 0 M420 420 q20 -30 40 0" stroke="#e0843a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M480 450 q70 20 40 -50" stroke="#f29a4a" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="280" cy="430" r="58" fill="#f6a95c"/><path d="M236 392 l6 -40 l26 26z M318 390 l-4 -40 l-26 24z" fill="#f6a95c"/><path d="M256 432 q10 8 20 0 M290 432 q10 8 20 0" stroke="#4a3426" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M280 446 h6 l-3 4z" fill="#e88a9a"/><ellipse cx="252" cy="448" rx="9" ry="5" fill="#ffb0b8" opacity=".6"/><ellipse cx="312" cy="448" rx="9" ry="5" fill="#ffb0b8" opacity=".6"/></g></g><g class="zz"><text x="330" y="330" font-size="34" font-family="sans-serif" fill="#fff6c9">z</text><text x="360" y="300" font-size="26" font-family="sans-serif" fill="#fff6c9">z</text></g></svg>

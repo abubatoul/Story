@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#cfe9f7"/><stop offset="1" stop-color="#fdf6e9"/></linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4a5390"/><stop offset="1" stop-color="#8f8cc4"/></linearGradient>
+<linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fdf1e2"/><stop offset="1" stop-color="#f8e3cc"/></linearGradient>
+<linearGradient id="roomEve" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#efe1f0"/><stop offset="1" stop-color="#f6e2d4"/></linearGradient>
+<linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f2a93b"/></linearGradient>
+<radialGradient id="sunG"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffd76a"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff8d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d8" stop-opacity="0"/></radialGradient>
+<style>
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.ear{transform-box:fill-box;transform-origin:50% 100%;animation:ear 6s ease-in-out infinite}
+@keyframes ear{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-5deg)}95%{transform:rotate(4deg)}}
+.drift{animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.hb{transform-box:fill-box;transform-origin:center;animation:hb 2.2s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.12)}}
+.fl{animation:fl 3.2s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translate(0,0)}25%{transform:translate(9px,-6px)}50%{transform:translate(0,-11px)}75%{transform:translate(-9px,-4px)}}
+.rain{animation:rain 1s linear infinite}
+@keyframes rain{0%{transform:translateY(-18px);opacity:0}25%{opacity:.95}100%{transform:translateY(36px);opacity:0}}
+.drop{animation:drop .9s linear infinite}
+@keyframes drop{0%{transform:translateY(-8px);opacity:1}100%{transform:translateY(16px);opacity:0}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.zz{animation:zz 3s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translateY(10px)}30%,70%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+.shake{animation:shake .35s linear infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.a{transform-box:fill-box;transform-origin:50% 100%}
+.hop{animation:hop 1.3s cubic-bezier(.3,0,.5,1) infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.04,.96)}12%{transform:translateY(0) scale(1)}45%{transform:translateY(-46px) scale(.97,1.04)}80%{transform:translateY(0) scale(1)}}
+.hop2{animation:hop 1.3s cubic-bezier(.3,0,.5,1) infinite;animation-delay:-.45s}
+.hop3{animation:hop 1.3s cubic-bezier(.3,0,.5,1) infinite;animation-delay:-.9s}
+.jump{animation:jump 1s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-60px) rotate(-4deg)}60%{transform:translateY(-60px) rotate(4deg)}}
+.bounce{animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1.15,.85);animation-timing-function:ease-out}50%{transform:translateY(-110px) scale(.95,1.05);animation-timing-function:ease-in}}
+.sway2{animation:sway2 2.4s ease-in-out infinite}
+@keyframes sway2{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.rock{animation:rock .7s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.tug{animation:tug .9s ease-in-out infinite}
+@keyframes tug{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+.bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.stomp{animation:stomp .5s ease-in-out infinite}
+@keyframes stomp{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.sob{animation:sob .6s ease-in-out infinite}
+@keyframes sob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(4px) scale(1.03,.97)}}
+.walkin{animation:walkin 6s ease-out infinite}
+@keyframes walkin{0%{transform:translateX(-230px)}55%,100%{transform:translateX(0)}}
+.step{animation:step .5s ease-in-out infinite}
+@keyframes step{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hug{transform-origin:50% 100%;animation:hug 2s ease-in-out infinite}
+@keyframes hug{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.breathe{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.08)}}
+.shiver{animation:shiver .14s linear infinite}
+@keyframes shiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tilt{transform-origin:70% 60%;animation:tilt 2.2s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-14deg)}}
+.nod{transform-origin:70% 100%;animation:nod 2.6s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-6px)}}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 4s ease-out infinite}
+@keyframes grow{0%{transform:scale(.1)}45%,100%{transform:scale(1)}}
+.pop{animation:pop 2.4s ease-out infinite}
+@keyframes pop{0%{transform:translateY(90px) rotate(0)}35%{transform:translateY(-40px) rotate(-8deg)}55%,100%{transform:translateY(0) rotate(0)}}
+.wiggle{transform-origin:50% 0%;animation:sway2 1.6s ease-in-out infinite}
+.rise{animation:rise 7s ease-in-out infinite}
+@keyframes rise{0%{transform:translate(-30px,120px)}60%,100%{transform:translate(0,0)}}
+.dirt{animation:dirt .8s ease-out infinite}
+@keyframes dirt{0%{transform:translate(0,30px);opacity:0}30%{opacity:1}100%{transform:translate(0,-30px);opacity:0}}
+.pat{transform-origin:100% 100%;animation:pat .9s ease-in-out infinite}
+@keyframes pat{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+.dash{animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+.burst{transform-box:fill-box;transform-origin:center;animation:burst .8s ease-out infinite}
+@keyframes burst{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.dot{animation:dot 1.2s infinite}
+@keyframes dot{0%,100%{opacity:.2}50%{opacity:1}}
+.num{transform-box:fill-box;transform-origin:center;animation:num 2.7s infinite}
+@keyframes num{0%,5%{opacity:0;transform:scale(.3)}15%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.fall{animation:fall 7s linear infinite}
+@keyframes fall{0%{transform:translate(0,-60px) rotate(0);opacity:0}8%{opacity:1}50%{transform:translate(-50px,300px) rotate(200deg)}100%{transform:translate(20px,660px) rotate(420deg);opacity:.9}}
+.snow{animation:snow 8s linear infinite}
+@keyframes snow{0%{transform:translate(0,-40px);opacity:0}10%{opacity:1}50%{transform:translate(18px,300px)}100%{transform:translate(-10px,650px);opacity:.9}}
+.rainx{animation:rainx .7s linear infinite}
+@keyframes rainx{0%{transform:translate(0,-60px)}100%{transform:translate(-30px,120px)}}
+.flash{animation:flash 3.4s infinite}
+@keyframes flash{0%,86%,100%{opacity:0}88%,92%{opacity:1}90%{opacity:.2}}
+.skyflash{animation:skyflash 3.4s infinite}
+@keyframes skyflash{0%,86%,100%{opacity:0}88%,92%{opacity:.35}}
+.gust{transform-box:fill-box;transform-origin:50% 100%;animation:gust 1.4s ease-in-out infinite}
+@keyframes gust{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
+.peck{transform-box:fill-box;transform-origin:50% 100%;animation:peck .5s ease-in-out infinite}
+@keyframes peck{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg) translateY(4px)}}
+.wave{transform-box:fill-box;transform-origin:0% 50%;animation:wave 1s ease-out infinite}
+@keyframes wave{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.runL{animation:runL 5s ease-out infinite}
+@keyframes runL{0%{transform:translateX(330px)}50%,100%{transform:translateX(0)}}
+.pop3{transform-box:fill-box;transform-origin:50% 100%;animation:pop3 4s infinite}
+@keyframes pop3{0%,8%{transform:scale(0)}18%,85%{transform:scale(1)}100%{transform:scale(0)}}
+.flyin{animation:flyin 5s ease-out infinite}
+@keyframes flyin{0%{transform:translate(-260px,-160px)}45%,100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.wingf{transform-box:fill-box;transform-origin:50% 100%;animation:wingf .12s linear infinite alternate}
+@keyframes wingf{0%{transform:scaleY(1)}100%{transform:scaleY(.35)}}
+.hover{animation:hover 1.4s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-14px)}}
+.zigzag{animation:zigzag 6s ease-in-out infinite}
+@keyframes zigzag{0%{transform:translate(-220px,40px)}25%{transform:translate(-90px,-50px)}50%{transform:translate(20px,30px)}75%{transform:translate(140px,-40px)}100%{transform:translate(-220px,40px)}}
+.carry{animation:carry 5s linear infinite}
+@keyframes carry{0%{transform:translate(-120px,60px)}100%{transform:translate(380px,-120px)}}
+.drip{transform-box:fill-box;transform-origin:50% 0;animation:drip 2.4s ease-in infinite}
+@keyframes drip{0%{transform:scaleY(.2)}70%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.rumble{animation:rumble .25s linear infinite}
+@keyframes rumble{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}75%{transform:translate(3px,-1px)}}
+.note{animation:note 2.6s ease-out infinite}
+@keyframes note{0%{transform:translate(0,10px);opacity:0}25%{opacity:1}100%{transform:translate(30px,-60px);opacity:0}}
+.sunarc{transform-box:view-box;transform-origin:400px 520px;animation:sunarc 6s linear infinite}
+@keyframes sunarc{0%{transform:rotate(-80deg)}100%{transform:rotate(80deg)}}
+.moonarc{transform-box:view-box;transform-origin:400px 520px;animation:sunarc 6s linear infinite;animation-delay:-3s}
+.fill{transform-box:fill-box;transform-origin:50% 100%;animation:fill 6s ease-in-out infinite}
+@keyframes fill{0%{transform:scaleY(.1)}80%,100%{transform:scaleY(1)}}
+.yawn{transform-box:fill-box;transform-origin:50% 100%;animation:yawn 3s ease-in-out infinite}
+@keyframes yawn{0%,100%{transform:scale(1,1)}40%,60%{transform:scale(1.06,1.1) rotate(-3deg)}}
+.trudge{animation:trudge 7s linear infinite}
+@keyframes trudge{0%{transform:translateX(-260px)}100%{transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.drive{animation:drive 6s linear infinite}
+@keyframes drive{0%{transform:translateX(-360px)}100%{transform:translateX(1100px)}}
+.drive2{animation:drive2 9s linear infinite;animation-delay:-4s}
+@keyframes drive2{0%{transform:translateX(1100px)}100%{transform:translateX(-360px)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.roll{animation:roll 4s ease-in infinite}
+@keyframes roll{0%{transform:translateX(0)}60%,100%{transform:translateX(330px)}}
+.rollspin{transform-box:fill-box;transform-origin:center;animation:rollspin 4s ease-in infinite}
+@keyframes rollspin{0%{transform:rotate(0)}60%,100%{transform:rotate(900deg)}}
+.tossL{animation:toss 1.6s ease-in-out infinite}
+@keyframes toss{0%,100%{transform:translate(0,0)}25%{transform:translate(90px,-120px)}50%{transform:translate(180px,0)}75%{transform:translate(90px,-120px)}}
+.lead{animation:lead 6s ease-out 1 both}
+@keyframes lead{0%{transform:translateX(-300px)}100%{transform:translateX(0)}}
+.tail{transform-box:fill-box;transform-origin:0% 100%;animation:tail 1.2s ease-in-out infinite alternate}
+@keyframes tail{0%{transform:rotate(-8deg)}100%{transform:rotate(10deg)}}
+.lamp{animation:lamp 3s ease-in-out infinite alternate}
+@keyframes lamp{0%{opacity:.55}100%{opacity:1}}
+.walkin,.runL,.flyin,.trudge,.roll,.rollspin,.lead{animation-iteration-count:1!important;animation-fill-mode:both!important}
+.trudge{animation-duration:5s!important;animation-timing-function:ease-out!important}
+.step{animation-iteration-count:7!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.bfx{animation:bfx 15s linear infinite}
+@keyframes bfx{0%{transform:translateX(-80px)}100%{transform:translateX(900px)}}
+.bfx2{animation:bfx2 19s linear infinite}
+@keyframes bfx2{0%{transform:translateX(900px)}100%{transform:translateX(-80px)}}
+.bfy{animation:bfy 1.6s ease-in-out infinite alternate}
+@keyframes bfy{0%{transform:translateY(-22px)}100%{transform:translateY(22px)}}
+.wing{transform-box:fill-box;transform-origin:50% 50%;animation:wing .22s ease-in-out infinite alternate}
+@keyframes wing{0%{transform:scaleX(1)}100%{transform:scaleX(.25)}}
+.bird{animation:bird 13s linear infinite}
+@keyframes bird{0%{transform:translate(-60px,20px)}100%{transform:translate(880px,-30px)}}
+.flap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .35s ease-in-out infinite alternate}
+@keyframes flap{0%{transform:scaleY(1)}100%{transform:scaleY(-.6)}}
+.petal{animation:petal 9s linear infinite}
+@keyframes petal{0%{transform:translate(0,-40px) rotate(0);opacity:0}10%{opacity:.95}100%{transform:translate(-160px,640px) rotate(540deg);opacity:.9}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<linearGradient id="eveRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e4f0"/><stop offset="1" stop-color="#f9e6d3"/></linearGradient>
+<linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4886"/><stop offset="1" stop-color="#9b93c9"/></linearGradient>
+<linearGradient id="kitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4ee"/><stop offset="1" stop-color="#f6efe0"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".5" stop-color="#f6c443"/><stop offset="1" stop-color="#d99a1e"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#fff4c9" stop-opacity=".85"/><stop offset="1" stop-color="#fff4c9" stop-opacity="0"/></radialGradient>
+<style>
+.bulb{animation:bulb 2.4s ease-in-out infinite}
+@keyframes bulb{0%,100%{opacity:1}50%{opacity:.45}}
+.tail{transform-box:fill-box;transform-origin:0% 100%;animation:tail 1.8s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+.ff{animation:ff 5s ease-in-out infinite}
+@keyframes ff{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(14px,-18px);opacity:1}}
+.tap{cursor:pointer}
+.wave{transform-box:fill-box;transform-origin:50% 100%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.breath{transform-box:fill-box;transform-origin:50% 100%;animation:breath 3.4s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.03)}}
+.bob{transform-box:fill-box;transform-origin:50% 100%;animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg) translateY(-2px)}}
+.enterR{animation:enterR 2.2s ease-out 1 both}
+@keyframes enterR{0%{transform:translateX(320px)}70%{transform:translateX(-8px)}100%{transform:none}}
+.hopin{animation:hopin 1.6s ease-out 1 both}
+@keyframes hopin{0%{transform:translate(220px,0)}20%{transform:translate(170px,-60px)}40%{transform:translate(110px,0)}60%{transform:translate(55px,-45px)}80%{transform:translate(0,0)}90%{transform:translate(0,-10px)}100%{transform:none}}
+.popin{transform-box:fill-box;transform-origin:50% 100%;animation:popin .9s ease-out 1 both}
+@keyframes popin{0%{transform:translateY(40px) scale(.3);opacity:0}60%{transform:translateY(-14px) scale(1.08);opacity:1}100%{transform:none}}
+.steam{animation:steam 3s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translate(6px,-26px)}}
+.hint{animation:hint 1s ease-in-out infinite}
+@keyframes hint{0%,100%{filter:drop-shadow(0 0 0 #fff6b0)}50%{filter:drop-shadow(0 0 14px #fff6b0) brightness(1.25)}}
+</style>
+</defs><rect width="800" height="600" fill="url(#nightSky)"/><g transform="translate(351,257) scale(0.4027972108735757)"><path class="tw" style="animation-delay:-1.9528034191195611s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(94,225) scale(0.5375587015073412)"><path class="tw" style="animation-delay:-1.0970667507377567s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(79,247) scale(0.527602506616297)"><path class="tw" style="animation-delay:-0.11248697532595464s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(464,122) scale(0.3744493982511166)"><path class="tw" style="animation-delay:-0.27213904003159517s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(454,30) scale(0.6393982436352132)"><path class="tw" style="animation-delay:-0.37140588344893677s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(248,176) scale(0.5696016278419562)"><path class="tw" style="animation-delay:-2.843126827371017s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(610,164) scale(0.48883816612777303)"><path class="tw" style="animation-delay:-2.92876531677876s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(67,157) scale(0.6504639606670377)"><path class="tw" style="animation-delay:-0.8688278589950288s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(167,153) scale(0.3912272833274289)"><path class="tw" style="animation-delay:-0.9254454723058031s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(718,61) scale(0.3860694993552569)"><path class="tw" style="animation-delay:-1.7136131742353768s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(212,110) scale(0.3841007015981567)"><path class="tw" style="animation-delay:-2.136332297238461s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(597,30) scale(0.5666533576107438)"><path class="tw" style="animation-delay:-1.4892434853404755s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(564,124) scale(0.6220300712432825)"><path class="tw" style="animation-delay:-1.396805597519022s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(484,107) scale(0.45491844890228883)"><path class="tw" style="animation-delay:-2.3831384445674733s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(735,214) scale(0.43543377875275346)"><path class="tw" style="animation-delay:-1.7232711307760131s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(557,141) scale(0.6562981234507002)"><path class="tw" style="animation-delay:-2.188335868317653s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(314,170) scale(0.6930611966224036)"><path class="tw" style="animation-delay:-0.35419733476488635s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(448,57) scale(0.6149993253478372)"><path class="tw" style="animation-delay:-0.4559536039815143s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(520,122) scale(0.36372253996660314)"><path class="tw" style="animation-delay:-2.0046475696031854s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(591,161) scale(0.6261829600216242)"><path class="tw" style="animation-delay:-2.4550600271019527s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(368,192) scale(0.47256243570170886)"><path class="tw" style="animation-delay:-1.4900243858969628s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(487,32) scale(0.6439887231793895)"><path class="tw" style="animation-delay:-2.834043285323812s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(505,193) scale(0.582453271916136)"><path class="tw" style="animation-delay:-0.18200828279165915s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(738,94) scale(0.576495099084684)"><path class="tw" style="animation-delay:-2.9792878183999023s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(476,87) scale(0.6008197280394062)"><path class="tw" style="animation-delay:-2.6611208767142753s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(375,20) scale(0.6792269983261328)"><path class="tw" style="animation-delay:-1.066392328621038s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(645,44) scale(0.5227925480949435)"><path class="tw" style="animation-delay:-0.6546233244590384s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(314,48) scale(0.608427182858178)"><path class="tw" style="animation-delay:-1.193693035638698s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(528,35) scale(0.40822819886517214)"><path class="tw" style="animation-delay:-1.2049327690029124s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(304,241) scale(0.397924150055259)"><path class="tw" style="animation-delay:-1.291564953267227s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(140,110)"><circle cx="0" cy="0" r="84" fill="url(#glow)"/><path d="M15.4 -41.4 A44 44 0 1 0 15.4 41.4 A41.8 41.8 0 0 1 15.4 -41.4z" fill="#fff3b8"/></g><path d="M0 360 q220 -40 420 -12 q220 30 380 -10 v262 h-800z" fill="#5d9a6e"/><path d="M0 420 q260 -30 520 -4 q160 16 280 -6 v190 h-800z" fill="#6aa87a"/><ellipse cx="400" cy="590" rx="46" ry="17" fill="#cfc8d8"/><ellipse cx="380" cy="540" rx="38" ry="14" fill="#cfc8d8"/><ellipse cx="410" cy="498" rx="32" ry="12" fill="#cfc8d8"/><ellipse cx="392" cy="462" rx="26" ry="10" fill="#cfc8d8"/><ellipse cx="405" cy="432" rx="20" ry="8" fill="#cfc8d8"/><g id="tree" class="tap"><path d="M640 400 q-6 -120 8 -170 h26 q12 60 4 170z" fill="#9a7458"/><g class="sway" style="animation-duration:7s"><circle cx="660" cy="200" r="80" fill="#4f8f62"/><circle cx="600" cy="230" r="54" fill="#58996b"/><circle cx="720" cy="235" r="54" fill="#58996b"/></g></g><g id="bench" class="tap"><rect x="80" y="400" width="170" height="14" rx="5" fill="#c99a72"/><rect x="80" y="372" width="170" height="12" rx="5" fill="#c99a72"/><rect x="92" y="414" width="10" height="40" fill="#a87a56"/><rect x="228" y="414" width="10" height="40" fill="#a87a56"/></g><g id="pot" class="tap"><path d="M285 520 l10 50 h44 l10 -50z" fill="#e48c7c"/><g class="sway"><path d="M317 520 v-40" stroke="#4f8f62" stroke-width="4"/><circle cx="317" cy="474" r="12" fill="#ff9fb2"/><circle cx="317" cy="474" r="5" fill="#ffd36b"/></g></g><g id="b1" class="tap"><g transform="translate(170,535) scale(1.0)"><g class="sway" style="animation-duration:5s"><ellipse cx="0" cy="-30" rx="62" ry="38" fill="#4f9a5e"/><ellipse cx="-36" cy="-18" rx="34" ry="26" fill="#4f9a5e"/><ellipse cx="38" cy="-16" rx="34" ry="24" fill="#4f9a5e"/><ellipse cx="-10" cy="-48" rx="26" ry="18" fill="#ffffff" opacity=".12"/></g></g></g><g id="ok" class="tap"><circle cx="615" cy="470" r="70" fill="#000" opacity="0"/><g transform="translate(560,500)"><path class="tail" d="M0 0 q40 -10 46 -56 q2 -14 -10 -10 q-2 34 -40 46z" fill="#f29a4a"/><path d="M30 -42 q8 -4 10 -16" stroke="#e0843a" stroke-width="5" fill="none" stroke-linecap="round"/></g></g><g transform="translate(600,545) scale(1.05)"><g class="sway" style="animation-duration:5s"><ellipse cx="0" cy="-30" rx="62" ry="38" fill="#4c9460"/><ellipse cx="-36" cy="-18" rx="34" ry="26" fill="#4c9460"/><ellipse cx="38" cy="-16" rx="34" ry="24" fill="#4c9460"/><ellipse cx="-10" cy="-48" rx="26" ry="18" fill="#ffffff" opacity=".12"/></g></g><g id="found" style="display:none"><g class="popin"><g class="ch" data-ch="cat"><g transform="translate(500,560) scale(0.95) scale(-1,1)"><g class="bob"><ellipse cx="0" cy="2" rx="38" ry="7" fill="#000" opacity=".08"/><path class="tail" d="M26 -8 q34 -6 30 -40 q-2 -12 -10 -6 q4 26 -22 34z" fill="#f29a4a"/><ellipse cx="0" cy="-22" rx="30" ry="26" fill="#f6a95c"/><path d="M-14 -40 q4 10 0 22 M0 -44 q4 12 0 24 M14 -40 q4 10 0 22" stroke="#e0843a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="-14" cy="-2" rx="9" ry="6" fill="#fbe2c4"/><ellipse cx="14" cy="-2" rx="9" ry="6" fill="#fbe2c4"/><path d="M-28 -78 l6 -26 l16 16z M28 -78 l-6 -26 l-16 16z" fill="#f6a95c"/><path d="M-24 -84 l3 -12 l7 7z M24 -84 l-3 -12 l-7 7z" fill="#f7c0c8"/><circle cx="0" cy="-76" r="30" fill="#f6a95c"/><ellipse cx="0" cy="-66" rx="16" ry="11" fill="#fbe2c4"/><g class="blink"><ellipse cx="-11" cy="-80" rx="4.5" ry="6" fill="#4a3426"/><ellipse cx="11" cy="-80" rx="4.5" ry="6" fill="#4a3426"/><circle cx="-9.5" cy="-82" r="1.6" fill="#fff"/><circle cx="12.5" cy="-82" r="1.6" fill="#fff"/></g><path d="M-3 -70 h6 l-3 4z" fill="#e88a9a"/><path d="M0 -66 q-5 6 -9 2 M0 -66 q5 6 9 2" stroke="#4a3426" stroke-width="1.8" fill="none"/><path d="M-16 -68 h-18 M-16 -64 l-16 4 M16 -68 h18 M16 -64 l16 4" stroke="#c9875a" stroke-width="1.3"/><path d="M-22 -52 q22 10 44 0" stroke="#e05a6a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-58" r="5" fill="url(#gold)" stroke="#c28b1a"/><ellipse cx="-22" cy="-74" rx="6" ry="4" fill="#ffb0b8" opacity=".55"/><ellipse cx="22" cy="-74" rx="6" ry="4" fill="#ffb0b8" opacity=".55"/></g></g></g><g transform="translate(440,552)"><circle r="13" fill="none" stroke="url(#gold)" stroke-width="5"/><circle cy="-14" r="6" fill="#ff8fb0" stroke="#fff" stroke-width="1.5"/></g><g transform="translate(462,528) scale(0.9)"><path class="tw" style="animation-delay:-0s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g><g transform="translate(420,540) scale(0.6)"><path class="tw" style="animation-delay:-1s" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#fff6b8"/></g></g></g><circle class="ff" style="animation-delay:-0.0s" cx="120" cy="330" r="3.5" fill="#fff6a0"/><circle class="ff" style="animation-delay:-0.7s" cx="300" cy="300" r="3.5" fill="#fff6a0"/><circle class="ff" style="animation-delay:-1.4s" cx="480" cy="360" r="3.5" fill="#fff6a0"/><circle class="ff" style="animation-delay:-2.1s" cx="720" cy="330" r="3.5" fill="#fff6a0"/><circle class="ff" style="animation-delay:-2.8s" cx="540" cy="280" r="3.5" fill="#fff6a0"/><circle class="ff" style="animation-delay:-3.5s" cx="220" cy="460" r="3.5" fill="#fff6a0"/><g transform="translate(40,470)"><circle r="5" fill="#ff9fb2"/><circle r="2" fill="#fff3b0"/></g><g transform="translate(70,490)"><circle r="5" fill="#d9b8ff"/><circle r="2" fill="#fff3b0"/></g><g transform="translate(740,480)"><circle r="5" fill="#ffd36b"/><circle r="2" fill="#fff3b0"/></g><g transform="translate(770,500)"><circle r="5" fill="#ff9fb2"/><circle r="2" fill="#fff3b0"/></g><g transform="translate(480,560)"><circle r="5" fill="#d9b8ff"/><circle r="2" fill="#fff3b0"/></g></svg>
