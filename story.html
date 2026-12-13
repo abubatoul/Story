@@ -101,7 +101,7 @@ body.wait #tapme{display:block}body.wait #hint{display:none}
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.30</div>
+<div id="ver">v0.31</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -220,10 +220,11 @@ function openQuiz(){if(!D||!D.quiz)return;const Q=D.quiz;document.getElementById
  qa.innerHTML=opts.map((o,i)=>`<button class="qo" data-ok="${o.ok?1:0}" type="button"><img src="${dir}scene${o.img}.svg" alt=""><span>${o.t}</span></button>`).join('');
  document.getElementById('quiz').classList.add('show');say(pick('intro'),400);}
 qa.addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)return;ac();
- if(b.dataset.ok==='1'){b.classList.add('ok');say(pick('yes'),350);play('chime',.6);setTimeout(()=>play('star',.5),500);bs.style.display='block';
+ const Qz=D.quiz,fem=D.interactive&&HERO.g==='f';
+ if(b.dataset.ok==='1'){b.classList.add('ok');say(Qz.yes?dir+A(Qz.yes):pick('yes'),350);play('chime',.6);setTimeout(()=>play('star',.5),500);bs.style.display='block';
   const had=stars()[id];const s=stars();s[id]=1;try{localStorage.setItem('hk-stars',JSON.stringify(s))}catch(e){}
-  qm.textContent=had?'أحسنت! 🌟 جوابك صحيح':'أحسنت! حصلت على نجمة ⭐';}
- else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');play('nope',.5);say(pick('no'),300);qm.textContent='حاول مرة ثانية 🤍';}});
+  qm.textContent=fem?(had?'أحسنتِ! 🌟 جوابكِ صحيح':'أحسنتِ! حصلتِ على نجمة ⭐'):(had?'أحسنت! 🌟 جوابك صحيح':'أحسنت! حصلت على نجمة ⭐');}
+ else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');play('nope',.5);say(Qz.no?dir+A(Qz.no):pick('no'),300);qm.textContent=fem?'حاولي مرة ثانية 🤍':'حاول مرة ثانية 🤍';}});
 qr.onclick=()=>{GV.pause();document.getElementById('quiz').classList.remove('show');ended=false;load(0);start();};
 
 /* ---------- full screen ---------- */
