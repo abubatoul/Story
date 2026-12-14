@@ -107,7 +107,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.35</div>
+<div id="ver">v0.36</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -125,10 +125,16 @@ let HERO={name:'',g:''},waiting=false,busy=false,miss=0,idleT;try{HERO=JSON.pars
 const FB=new Audio();FB.preload='auto';
 const A=f=>f.replace('{g}',HERO.g||'f');
 let NAMES={};const nrm=t=>(t||'').replace(/[\u064B-\u0652\u0640\s]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
-fetch('names/names.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{for(const n in j)NAMES[nrm(n)]=j[n]}).catch(()=>{});
-const NV=new Audio();NV.preload='auto';
-function nameSrc(){const id=NAMES[nrm(HERO.name)];return id?'names/'+id+'.mp3':null}
-function sayName(then){const s=nameSrc();if(!s){then&&then();return}let d=false;const go=()=>{if(d)return;d=true;then&&then()};NV.onended=go;NV.onerror=go;NV.src=s;NV.currentTime=0;NV.play().catch(go);setTimeout(go,4000)}
+fetch('names/names.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{for(const n in j)NAMES[nrm(n)]=j[n];if(nameSrc())nvPrep()}).catch(()=>{});
+const NV=new Audio();NV.preload='auto';let nvSet=false;
+function nameSrc(){return NAMES[nrm(HERO.name)]||null}
+function nvPrep(){if(!nvSet){nvSet=true;NV.src='names/names.mp3';NV.load()}}
+function sayName(then){const s=nameSrc();if(!s){then&&then();return}nvPrep();let d=false,t1;
+ const go=()=>{if(d)return;d=true;clearTimeout(t1);NV.pause();NV.muted=false;then&&then()};
+ const at=()=>{NV.addEventListener('seeked',()=>{NV.muted=false;t1=setTimeout(go,s[1]*1000+250)},{once:true});NV.currentTime=Math.max(0,s[0]-0.04)};
+ NV.muted=true;const p=NV.play();if(p)p.catch(go);
+ if(NV.readyState>=1)at();else NV.addEventListener('loadedmetadata',at,{once:true});
+ setTimeout(go,6000)}
 let tapsDone=0,greeted=false;
 
 /* ---------- sounds (Web Audio) ---------- */
@@ -202,7 +208,7 @@ st.addEventListener('click',e=>{
 /* ---------- interactive: hero + find-the-object ---------- */
 function heroOpen(){hn.value=HERO.name||'';document.querySelectorAll('.gg button').forEach(b=>b.classList.toggle('sel',b.dataset.g===HERO.g));hgo.disabled=!HERO.g;document.getElementById('hero').classList.add('show');}
 document.querySelector('.gg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;HERO.g=b.dataset.g;document.querySelectorAll('.gg button').forEach(x=>x.classList.toggle('sel',x===b));hgo.disabled=false;});
-hgo.onclick=()=>{HERO.name=hn.value.trim();try{localStorage.setItem('hk-hero',JSON.stringify(HERO))}catch(e){}
+hgo.onclick=()=>{HERO.name=hn.value.trim();if(nameSrc())nvPrep();try{localStorage.setItem('hk-hero',JSON.stringify(HERO))}catch(e){}
  document.getElementById('hero').classList.remove('show');const cc=document.getElementById('cvcap');
  if(cc)cc.innerHTML=(HERO.g==='m'?'بطل الحكاية: ':'بطلة الحكاية: ')+'<b>'+(HERO.name||'أنت')+'</b> · <a href="#" id="chg" style="color:#b08aa8">تغيير</a>';
  au.src=dir+A(D.segments[k].a);pl.click();};
