@@ -107,7 +107,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.37</div>
+<div id="ver">v0.38</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -129,10 +129,10 @@ fetch('names/names.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{for(cons
 let NBUF=null,NRAW=null;const nraw=()=>NRAW||(NRAW=fetch('names/names.mp3').then(r=>r.arrayBuffer()).catch(()=>{NRAW=null;return null}));
 function nameSrc(){return NAMES[nrm(HERO.name)]||null}
 function nvPrep(){if(NBUF)return NBUF;const c=ac();if(!c)return null;return NBUF=nraw().then(b=>b&&new Promise((ok,no)=>c.decodeAudioData(b.slice(0),ok,no))).catch(()=>{NBUF=null;return null})}
-async function sayName(then){const s=nameSrc();let d=false;const go=()=>{if(d)return;d=true;then&&then()};if(!s){go();return}
- setTimeout(go,7000);try{const c=ac(),p=nvPrep();const b=p&&await p;if(!b||!c){go();return}
- const src=c.createBufferSource(),g=c.createGain();g.gain.value=1;src.buffer=b;src.connect(g).connect(c.destination);
- src.onended=go;src.start(0,Math.max(0,s[0]-0.05),s[1]+0.15);}catch(e){go()}}
+async function sayName(then,pre){const s=nameSrc();let d=false;const go=()=>{if(d)return;d=true;then&&then()};if(!s){go();return}
+ setTimeout(go,8000);try{const c=ac(),p=nvPrep();const b=p&&await p;if(!b||!c){go();return}
+ const seq=[];if(pre&&NAMES[pre])seq.push(NAMES[pre]);seq.push(s);let t=c.currentTime+0.02;
+ seq.forEach((x,i)=>{const src=c.createBufferSource();src.buffer=b;src.connect(c.destination);const st=Math.max(0,x[0]-0.03),du=x[1]+0.08;src.start(t,st,du);t+=du+(i<seq.length-1?0.06:0);if(i===seq.length-1)src.onended=go});}catch(e){go()}}
 let tapsDone=0,greeted=false;
 
 /* ---------- sounds (Web Audio) ---------- */
@@ -180,7 +180,7 @@ function gvUnlock(){if(gvOk)return;gvOk=true;GV.src='q-intro.mp3';GV.muted=true;
 const QV={intro:['q-intro.mp3','q-intro2.mp3'],yes:['q-yes.mp3'],no:['q-no.mp3']};let qLast='';
 function pick(k){const a=QV[k];if(k==='intro'){let seen=null;try{seen=localStorage.getItem('hk-qseen')}catch(e){}if(!seen){try{localStorage.setItem('hk-qseen','1')}catch(e){}qLast=a[0];return a[0]}}let f=a[Math.floor(Math.random()*a.length)];if(a.length>1&&f===qLast)f=a[(a.indexOf(f)+1)%a.length];qLast=f;return f}
 function say(f,d){GV.pause();setTimeout(()=>{GV.muted=false;GV.src=f;GV.currentTime=0;GV.play().catch(()=>{})},d||0)}
-function start(){gvUnlock();ac();playing=true;pl.textContent='⏸ إيقاف';music(true);ambient(D.amb&&D.amb[cur]);if(D.interactive&&k===0&&au.currentTime<0.2&&!greeted&&nameSrc()){greeted=true;sayName(()=>{if(playing)au.play().catch(skip)});return}au.play().catch(skip);}
+function start(){gvUnlock();ac();playing=true;pl.textContent='⏸ إيقاف';music(true);ambient(D.amb&&D.amb[cur]);if(D.interactive&&k===0&&au.currentTime<0.2&&!greeted&&nameSrc()){greeted=true;sayName(()=>{if(playing)au.play().catch(skip)},'_hi');return}au.play().catch(skip);}
 function stop(){playing=false;au.pause();clearTimeout(gap);pl.textContent='▶ استمع';music(false);ambient('');}
 pl.onclick=()=>{if(!D)return;if(D.interactive&&!HERO.g){heroOpen();return}const cc=document.getElementById('cvcap');if(cc&&!D.interactive)cc.textContent=D.intro||'';
  if(ended){ended=false;load(0);}
@@ -224,7 +224,7 @@ function tapAnswer(e,sv){if(busy)return;clearTimeout(idleT);
  if(ok){unwait();ok.classList.remove('hint');f.textContent='⭐';play('chime',.6);setTimeout(()=>play('star',.5),400);
   bubble('شكرًا يا '+(HERO.name||(HERO.g==='m'?'بطلي':'بطلتي'))+' 💖');
   tapsDone++;const TT=D.segments.filter(x=>x.tap).length;const praise=()=>fb('14{g}.mp3',()=>{gap=setTimeout(next,500)});
-  if((tapsDone===1||tapsDone===TT)&&nameSrc()){busy=true;sayName(praise)}else praise();}
+  if((tapsDone===1||tapsDone===TT)&&nameSrc()){busy=true;sayName(()=>{busy=false;gap=setTimeout(next,600)},'_thx')}else praise();}
  else{miss++;f.textContent='🤍';play('nope',.45);const cw=e.target.closest('.card');if(cw){cw.classList.remove('shk');void cw.getBoundingClientRect();cw.classList.add('shk');setTimeout(()=>cw.classList.remove('shk'),600)}
   if(miss===1)fb('15{g}.mp3',()=>{if(waiting)waitTap()});else giveHint();}
  st.appendChild(f);setTimeout(()=>f.remove(),1000);}
@@ -245,7 +245,7 @@ function openQuiz(){if(!D||!D.quiz)return;const Q=D.quiz;document.getElementById
  document.getElementById('quiz').classList.add('show');say(pick('intro'),400);}
 qa.addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)return;ac();
  const Qz=D.quiz,fem=D.interactive&&HERO.g==='f';
- if(b.dataset.ok==='1'){if(!b.classList.contains('ok')&&D.gn)gnPending=true;b.classList.add('ok');{const ys=Qz.yes?dir+A(Qz.yes):pick('yes');if(D.interactive&&nameSrc()){GV.pause();setTimeout(()=>sayName(()=>say(ys,0)),350)}else say(ys,350);}play('chime',.6);setTimeout(()=>play('star',.5),500);bs.style.display='block';
+ if(b.dataset.ok==='1'){if(!b.classList.contains('ok')&&D.gn)gnPending=true;b.classList.add('ok');{const ys=Qz.yes?dir+A(Qz.yes):pick('yes');if(D.interactive&&nameSrc()){GV.pause();setTimeout(()=>sayName(()=>{if(gnPending)playGN()},HERO.g==='m'?'_ahsm':'_ahsf'),350)}else say(ys,350);}play('chime',.6);setTimeout(()=>play('star',.5),500);bs.style.display='block';
   const had=stars()[id];const s=stars();s[id]=1;try{localStorage.setItem('hk-stars',JSON.stringify(s))}catch(e){}
   qm.textContent=fem?(had?'أحسنتِ! 🌟 جوابكِ صحيح':'أحسنتِ! حصلتِ على نجمة ⭐'):(had?'أحسنت! 🌟 جوابك صحيح':'أحسنت! حصلت على نجمة ⭐');}
  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');play('nope',.5);say(Qz.no?dir+A(Qz.no):pick('no'),300);qm.textContent=fem?'حاولي مرة ثانية 🤍':'حاول مرة ثانية 🤍';}});
