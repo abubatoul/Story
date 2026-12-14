@@ -107,7 +107,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.34</div>
+<div id="ver">v0.35</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -124,6 +124,12 @@ let D,S=[],SV=[],N=0,k=0,cur=0,playing=false,ended=false,gap,fired=new Set();
 let HERO={name:'',g:''},waiting=false,busy=false,miss=0,idleT;try{HERO=JSON.parse(localStorage.getItem('hk-hero'))||HERO}catch(e){}
 const FB=new Audio();FB.preload='auto';
 const A=f=>f.replace('{g}',HERO.g||'f');
+let NAMES={};const nrm=t=>(t||'').replace(/[\u064B-\u0652\u0640\s]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+fetch('names/names.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{for(const n in j)NAMES[nrm(n)]=j[n]}).catch(()=>{});
+const NV=new Audio();NV.preload='auto';
+function nameSrc(){const id=NAMES[nrm(HERO.name)];return id?'names/'+id+'.mp3':null}
+function sayName(then){const s=nameSrc();if(!s){then&&then();return}let d=false;const go=()=>{if(d)return;d=true;then&&then()};NV.onended=go;NV.onerror=go;NV.src=s;NV.currentTime=0;NV.play().catch(go);setTimeout(go,4000)}
+let tapsDone=0,greeted=false;
 
 /* ---------- sounds (Web Audio) ---------- */
 let AC=null,sndOn=true,musicSrc=null,ambSrc=null,ambName='',BUF={};
@@ -157,7 +163,7 @@ function show(j){if(j===cur||!S[j])return;const a=S[cur],b=S[j],fwd=j>cur;
  if(fwd){b.classList.add('on');a.classList.remove('on');a.classList.add('out');a.addEventListener('animationend',()=>{a.classList.remove('out');clear()},{once:true});}
  else{b.classList.add('in');b.addEventListener('animationend',()=>{b.classList.remove('in');b.classList.add('on');a.classList.remove('on');clear()},{once:true});}
  cur=j;ambient(D.amb&&D.amb[j]);}
-function load(i,noShow){k=(i+N)%N;fired=new Set();if(!noShow)show(D.segments[k].s);bar.style.width=(k/N*100)+'%';au.src=dir+A(D.segments[k].a);unwait();FB.pause();busy=false;miss=0;reveal(!!D.segments[k].reveal);}
+function load(i,noShow){k=(i+N)%N;if(k===0){tapsDone=0;greeted=false}fired=new Set();if(!noShow)show(D.segments[k].s);bar.style.width=(k/N*100)+'%';au.src=dir+A(D.segments[k].a);unwait();FB.pause();busy=false;miss=0;reveal(!!D.segments[k].reveal);}
 function next(){clearTimeout(gap);if(k===N-1){playing=false;ended=true;pl.textContent='↺ أعد الحكاية';syncF();music(false);ambient('');setTimeout(quizCall,700);return;}load(k+1);if(playing)au.play().catch(skip);}
 function skip(){clearTimeout(gap);gap=setTimeout(next,2500);}
 au.onended=()=>{const g=D.segments[k];if(g.tap){waitTap()}else gap=setTimeout(next,700)};
@@ -170,7 +176,7 @@ function gvUnlock(){if(gvOk)return;gvOk=true;GV.src='q-intro.mp3';GV.muted=true;
 const QV={intro:['q-intro.mp3','q-intro2.mp3'],yes:['q-yes.mp3'],no:['q-no.mp3']};let qLast='';
 function pick(k){const a=QV[k];if(k==='intro'){let seen=null;try{seen=localStorage.getItem('hk-qseen')}catch(e){}if(!seen){try{localStorage.setItem('hk-qseen','1')}catch(e){}qLast=a[0];return a[0]}}let f=a[Math.floor(Math.random()*a.length)];if(a.length>1&&f===qLast)f=a[(a.indexOf(f)+1)%a.length];qLast=f;return f}
 function say(f,d){GV.pause();setTimeout(()=>{GV.muted=false;GV.src=f;GV.currentTime=0;GV.play().catch(()=>{})},d||0)}
-function start(){gvUnlock();ac();playing=true;pl.textContent='⏸ إيقاف';music(true);ambient(D.amb&&D.amb[cur]);au.play().catch(skip);}
+function start(){gvUnlock();ac();playing=true;pl.textContent='⏸ إيقاف';music(true);ambient(D.amb&&D.amb[cur]);if(D.interactive&&k===0&&au.currentTime<0.2&&!greeted&&nameSrc()){greeted=true;sayName(()=>{if(playing)au.play().catch(skip)});return}au.play().catch(skip);}
 function stop(){playing=false;au.pause();clearTimeout(gap);pl.textContent='▶ استمع';music(false);ambient('');}
 pl.onclick=()=>{if(!D)return;if(D.interactive&&!HERO.g){heroOpen();return}const cc=document.getElementById('cvcap');if(cc&&!D.interactive)cc.textContent=D.intro||'';
  if(ended){ended=false;load(0);}
@@ -213,7 +219,8 @@ function tapAnswer(e,sv){if(busy)return;clearTimeout(idleT);
  const r=st.getBoundingClientRect(),f=document.createElement('span');f.className='fx';f.style.left=(e.clientX-r.left)+'px';f.style.top=(e.clientY-r.top)+'px';
  if(ok){unwait();ok.classList.remove('hint');f.textContent='⭐';play('chime',.6);setTimeout(()=>play('star',.5),400);
   bubble('شكرًا يا '+(HERO.name||(HERO.g==='m'?'بطلي':'بطلتي'))+' 💖');
-  fb('14{g}.mp3',()=>{gap=setTimeout(next,500)});}
+  tapsDone++;const TT=D.segments.filter(x=>x.tap).length;const praise=()=>fb('14{g}.mp3',()=>{gap=setTimeout(next,500)});
+  if((tapsDone===1||tapsDone===TT)&&nameSrc()){busy=true;sayName(praise)}else praise();}
  else{miss++;f.textContent='🤍';play('nope',.45);const cw=e.target.closest('.card');if(cw){cw.classList.remove('shk');void cw.getBoundingClientRect();cw.classList.add('shk');setTimeout(()=>cw.classList.remove('shk'),600)}
   if(miss===1)fb('15{g}.mp3',()=>{if(waiting)waitTap()});else giveHint();}
  st.appendChild(f);setTimeout(()=>f.remove(),1000);}
@@ -234,7 +241,7 @@ function openQuiz(){if(!D||!D.quiz)return;const Q=D.quiz;document.getElementById
  document.getElementById('quiz').classList.add('show');say(pick('intro'),400);}
 qa.addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)return;ac();
  const Qz=D.quiz,fem=D.interactive&&HERO.g==='f';
- if(b.dataset.ok==='1'){if(!b.classList.contains('ok')&&D.gn)gnPending=true;b.classList.add('ok');say(Qz.yes?dir+A(Qz.yes):pick('yes'),350);play('chime',.6);setTimeout(()=>play('star',.5),500);bs.style.display='block';
+ if(b.dataset.ok==='1'){if(!b.classList.contains('ok')&&D.gn)gnPending=true;b.classList.add('ok');{const ys=Qz.yes?dir+A(Qz.yes):pick('yes');if(D.interactive&&nameSrc()){GV.pause();setTimeout(()=>sayName(()=>say(ys,0)),350)}else say(ys,350);}play('chime',.6);setTimeout(()=>play('star',.5),500);bs.style.display='block';
   const had=stars()[id];const s=stars();s[id]=1;try{localStorage.setItem('hk-stars',JSON.stringify(s))}catch(e){}
   qm.textContent=fem?(had?'أحسنتِ! 🌟 جوابكِ صحيح':'أحسنتِ! حصلتِ على نجمة ⭐'):(had?'أحسنت! 🌟 جوابك صحيح':'أحسنت! حصلت على نجمة ⭐');}
  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');play('nope',.5);say(Qz.no?dir+A(Qz.no):pick('no'),300);qm.textContent=fem?'حاولي مرة ثانية 🤍':'حاول مرة ثانية 🤍';}});
