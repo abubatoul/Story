@@ -74,6 +74,8 @@ body.full #fs.hide{opacity:0;pointer-events:none}
 @keyframes bub{0%{transform:translateX(-50%) scale(.3);opacity:0}15%{transform:translateX(-50%) scale(1.1);opacity:1}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
 #tapme{display:none;font-size:16px;color:#e98aa4;margin:4px 0 0;animation:tw2 1.2s ease-in-out infinite}
 body.wait #tapme{display:block}body.wait #hint{display:none}
+body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10;margin:0;background:#fffffff0;color:#e0708f;padding:8px 20px;border-radius:22px;font-size:20px;box-shadow:0 3px 12px #0004;pointer-events:none}
+@media (orientation:landscape){body.full.wait #tapme{top:calc(10px + env(safe-area-inset-top));left:calc(14px + env(safe-area-inset-left));transform:none;font-size:18px}}
 @keyframes tw2{50%{opacity:.4}}
 /* call before the quiz */
 .qcall{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;background:#fff;border-radius:26px;padding:14px 26px;font-family:Marhey,-apple-system,sans-serif;font-size:clamp(26px,8vw,40px);color:#f2a93b;box-shadow:0 10px 30px #0004;white-space:nowrap;animation:qcall 1.7s ease-out both}
@@ -105,7 +107,7 @@ body.wait #tapme{display:block}body.wait #hint{display:none}
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.33</div>
+<div id="ver">v0.34</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
