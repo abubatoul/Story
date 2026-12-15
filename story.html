@@ -107,7 +107,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.40</div>
+<div id="ver">v0.41</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -121,6 +121,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 const id=new URLSearchParams(location.search).get('id')||'farfour', dir='stories/'+id+'/';
 const st=document.getElementById('st'),au=document.getElementById('au'),bar=document.querySelector('#bar i');
 let D,S=[],SV=[],N=0,k=0,cur=0,playing=false,ended=false,gap,fired=new Set();
+let PACK=null;const scImg=i=>PACK&&PACK[i]?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(PACK[i]):dir+'scene'+i+'.svg';
 let HERO={name:'',g:''},waiting=false,busy=false,miss=0,idleT;try{HERO=JSON.parse(localStorage.getItem('hk-hero'))||HERO}catch(e){}
 const FB=new Audio();FB.preload='auto';
 const A=f=>f.replace('{g}',HERO.g||'f');
@@ -155,7 +156,8 @@ snd.onclick=()=>{sndOn=!sndOn;snd.textContent=sndOn?'🔊':'🔇';try{localStora
 fetch(dir+'story.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{D=d;N=d.segments.length;document.title=d.title+' '+(d.subtitle||'')+' · حكايات قبل النوم';
  st.innerHTML=d.captions.map((c,i)=>`<div class="s${i?'':' on'}"><div class="ph"><div class="cam k${i%3}"><div class="sv"></div></div>${i?'':`<div class="ttl"><small>حكايات قبل النوم</small><b${d.title.length>6?' style="font-size:clamp(40px,11.5vw,78px)"':''}>${d.title}</b><span>${d.subtitle||''}</span></div>`}</div><p${i?'':' id="cvcap"'}>${c||'اضغط «استمع» لتبدأ الحكاية'}</p></div>`).join('');
  S=[...st.querySelectorAll('.s')];
- SV=d.captions.map((c,i)=>fetch(dir+'scene'+i+'.svg',{cache:'no-cache'}).then(r=>r.text()).catch(()=>`<img src="${dir}scene${i}.svg" style="width:100%">`));
+ if(d.pack){const PK=fetch(dir+'scenes.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);SV=d.captions.map((c,i)=>PK.then(j=>j&&j[i]?j[i]:`<img src="${dir}scene${i}.svg" style="width:100%">`));PK.then(j=>{PACK=j})}
+ else SV=d.captions.map((c,i)=>fetch(dir+'scene'+i+'.svg',{cache:'no-cache'}).then(r=>r.text()).catch(()=>`<img src="${dir}scene${i}.svg" style="width:100%">`));
  put(0);load(0,true);
  if(d.interactive){st.classList.add('ia');heroOpen();}
  SV.forEach(p=>p.catch(()=>{}));
@@ -243,7 +245,7 @@ function quizCall(){if(!D)return;if(!D.quiz){playGN();return}
 function openQuiz(){if(!D||!D.quiz)return;const Q=D.quiz;document.getElementById('qq').textContent=Q.q;
  bs.style.display='none';qm.textContent='';
  const opts=[...Q.a].sort(()=>Math.random()-.5);
- qa.innerHTML=opts.map((o,i)=>`<button class="qo" data-ok="${o.ok?1:0}" type="button"><img src="${dir}scene${o.img}.svg" alt=""><span>${o.t}</span></button>`).join('');
+ qa.innerHTML=opts.map((o,i)=>`<button class="qo" data-ok="${o.ok?1:0}" type="button"><img src="${scImg(o.img)}" alt=""><span>${o.t}</span></button>`).join('');
  document.getElementById('quiz').classList.add('show');say(pick('intro'),400);}
 qa.addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)return;ac();
  const Qz=D.quiz,fem=D.interactive&&HERO.g==='f';
