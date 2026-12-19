@@ -107,7 +107,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.46</div>
+<div id="ver">v0.47</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -288,4 +288,5 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
   setTimeout(()=>{ put('/total/opens',inc); put('/days/'+d+'/opens',inc); put('/days/'+d+'/dev/'+id,true); put('/devices/'+id+'/last',now); if(isNew){ put('/devices/'+id+'/first',now); put('/total/devices',inc); } },4000);
 }catch(e){} })();
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
