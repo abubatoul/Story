@@ -29,7 +29,7 @@ h1{font-family:Marhey,-apple-system,sans-serif;font-size:clamp(34px,10vw,52px);m
 </style></head><body>
 <div class="top"><div class="stars">✦ ☾ ✦</div><h1>حكايات قبل النوم</h1><p>حكايات بقيم جميلة، تحكيها لكم الجدة</p><div id="mystars"></div></div>
 <div class="grid" id="grid"></div>
-<div id="ver">v0.48</div>
+<div id="ver">v0.49</div>
 <script>
 const g=document.getElementById('grid');
 const soon='<div class="card soon"><div class="m">🌙</div><h2>حكاية جديدة</h2><p>قريبًا…</p></div>';
@@ -55,5 +55,10 @@ fetch('stories/list.json',{cache:'no-cache'}).then(r=>r.json()).then(list=>{
   setTimeout(()=>{ put('/total/opens',inc); put('/days/'+d+'/opens',inc); put('/days/'+d+'/dev/'+id,true); put('/devices/'+id+'/last',now); if(isNew){ put('/devices/'+id+'/first',now); put('/total/devices',inc); } },4000);
 }catch(e){} })();
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;
+navigator.serviceWorker.register("sw.js").then(r=>{r.addEventListener("updatefound",()=>{const w=r.installing;if(!w||!had)return;
+w.addEventListener("statechange",()=>{if(w.state!=="activated"||document.getElementById("updBar"))return;
+const b=document.createElement("div");b.id="updBar";b.style.cssText="position:fixed;left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#5b62a8;color:#fff;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.2);direction:rtl";
+b.innerHTML='<span style="flex:1">✨ تحديث جديد جاهز</span><button style="min-height:36px;padding:0 14px;border:0;border-radius:10px;background:#e98aa4;color:#fff;font:inherit;font-weight:700">تحديث</button>';
+b.querySelector("button").onclick=()=>location.reload();document.body.appendChild(b)})})}).catch(()=>{})}</script>
 </body></html>

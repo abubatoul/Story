@@ -1,32 +1,22 @@
-// حكايات قبل النوم — يحفظ الملفات في الجهاز عشان التطبيق يفتح أسرع (ويشتغل بدون إنترنت للحكايات اللي انفتحت قبل)
-// الصفحات وملفات json: من الإنترنت أول (ولو تأخر أكثر من ٣ ثواني أو ما فيه نت، من المحفوظ).
-// الصور والأصوات والخط: من المحفوظ على طول، وتتحدث بالخلفية.
-const C='hk-v2';
-self.addEventListener('install',e=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+// حكايات قبل النوم — نفس طريقة عدّاد الركعات: يفتح من المحفوظ في الجوال على طول، ويحدّث المحفوظ بالخلفية.
+// أي رابط فيه ?v= (للتجربة) يجي من الإنترنت أول.
+// غيّر رقم C مع كل إصدار جديد عشان يطلع شريط «تحديث جديد جاهز».
+const C='hk-v0.49';
+const A=['./','index.html','story.html','manifest.json','stories/list.json','names/names.json','icon-192.png','apple-touch-icon.png',
+ 'fonts/marhey-arabic-500-normal.woff2','fonts/marhey-arabic-700-normal.woff2',
+ 'stories/farfour/scene0.svg','stories/seed/scene0.svg','stories/nest/scene0.svg','stories/bee/scene0.svg','stories/kitten/scene0.svg','stories/ring/scene0.svg','stories/lujuna/scene0.svg'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(A.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>r.ok?c.put(u,r):0).catch(()=>{})))));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const key=u=>{const x=new URL(u);x.search='';return x.href};
-self.addEventListener('fetch',e=>{
-  const r=e.request;
-  if(r.method!=='GET'||r.headers.has('range'))return;
-  const u=new URL(r.url);
-  if(u.origin!==location.origin)return;
-  const p=u.pathname;
-  const fresh=r.mode==='navigate'||/\.(html|json)$/.test(p)||p.endsWith('/');
-  const k=r.mode==='navigate'?r.url:key(r.url);
-  if(fresh){
-    e.respondWith(caches.open(C).then(c=>new Promise(res=>{
-      let done=false;const fall=()=>c.match(k).then(m=>{if(m&&!done){done=true;res(m)}});
-      const t=setTimeout(fall,3000);
-      fetch(r.mode==='navigate'?r.url:r.url,{cache:'no-cache',credentials:'same-origin'}).then(n=>n.redirected?n.blob().then(b=>new Response(b,{status:n.status,statusText:n.statusText,headers:n.headers})):n).then(n=>{clearTimeout(t);if(n.ok)c.put(k,n.clone());if(!done){done=true;res(n)}})
-       .catch(()=>{clearTimeout(t);c.match(k).then(m=>{if(!done){done=true;res(m||fetch(r))}})});
-    })));
-    return;
-  }
-  if(/\.(svg|mp3|woff2|png)$/.test(p)){
-    e.respondWith(caches.open(C).then(c=>c.match(k).then(m=>{
-      const net=fetch(r.url).then(n=>{if(n.ok&&n.status===200)c.put(k,n.clone());return n});
-      if(m){e.waitUntil(net.catch(()=>{}));return m}
-      return net;
-    })));
-  }
-});
+self.addEventListener('fetch',e=>{const q=e.request;const u=new URL(q.url);
+  if(q.method!=='GET'||u.origin!==location.origin||q.headers.has('range'))return;
+  const k=key(q.url);
+  const net=()=>fetch(q.url,{cache:'no-cache',credentials:'same-origin'}).then(r=>r.redirected?r.blob().then(b=>new Response(b,{status:r.status,headers:r.headers})):r);
+  e.respondWith(caches.open(C).then(c=>{
+    const upd=()=>net().then(r=>{if(r&&r.ok&&r.status===200)c.put(k,r.clone());return r});
+    if(u.searchParams.has('v'))return upd().catch(()=>c.match(k));
+    return c.match(k).then(hit=>{
+      if(hit){e.waitUntil(upd().catch(()=>{}));return hit}
+      return upd().catch(()=>q.mode==='navigate'?c.match(key(new URL('index.html',location.href).href)):Response.error());
+    });
+  }))});
