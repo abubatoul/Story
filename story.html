@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Marhey:wght@500;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:Marhey;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/marhey-arabic-500-normal.woff2) format("woff2")}@font-face{font-family:Marhey;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/marhey-arabic-700-normal.woff2) format("woff2")}</style><link rel="preload" href="fonts/marhey-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="حكايات"><title>حكايات قبل النوم</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,"Geeza Pro",sans-serif;background:#fdf8f0;color:#5b4a42;text-align:center;transition:background .4s}
 header{display:flex;align-items:center;justify-content:space-between;max-width:640px;margin:0 auto;padding:12px 16px 0}
@@ -107,7 +107,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.45</div>
+<div id="ver">v0.46</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -126,7 +126,7 @@ let HERO={name:'',g:''},waiting=false,busy=false,miss=0,idleT;try{HERO=JSON.pars
 const FB=new Audio();FB.preload='auto';
 const A=f=>f.replace('{g}',HERO.g||'f');
 let NAMES={};const nrm=t=>(t||'').replace(/[\u064B-\u0652\u0640\s]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
-fetch('names/names.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{for(const n in j)NAMES[nrm(n)]=j[n];if(nameSrc())nraw()}).catch(()=>{});
+fetch('names/names.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{for(const n in j)NAMES[nrm(n)]=j[n];if(nameSrc())setTimeout(nraw,5000)}).catch(()=>{});
 const WAB={};function waPlay(u,then){let d=false;const go=()=>{if(d)return;d=true;then&&then()};setTimeout(go,9000);const c=ac();if(!c){go();return}
  (WAB[u]||(WAB[u]=fetch(u).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).catch(()=>{delete WAB[u];return null}))).then(b=>{if(!b){go();return}const x=c.createBufferSource();x.buffer=b;x.connect(c.destination);x.onended=go;x.start()}).catch(go)}
 let NBUF=null,NRAW=null;const nraw=()=>NRAW||(NRAW=fetch('names/names.mp3').then(r=>r.arrayBuffer()).catch(()=>{NRAW=null;return null}));
