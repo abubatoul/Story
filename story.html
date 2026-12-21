@@ -107,7 +107,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.52</div>
+<div id="ver">v0.53</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -232,7 +232,7 @@ function bubble(t){const b=document.createElement('div');b.className='bub';b.tex
 function tapAnswer(e,sv){if(busy)return;clearTimeout(idleT);
  const ok=e.target.closest('#ok');
  const r=st.getBoundingClientRect(),f=document.createElement('span');f.className='fx';f.style.left=(e.clientX-r.left)+'px';f.style.top=(e.clientY-r.top)+'px';
- if(ok){unwait();ok.classList.remove('hint');{const hd=sv&&sv.querySelector('#held');if(hd)hd.classList.add('go')}f.textContent='⭐';play('chime',.6);setTimeout(()=>play('star',.5),400);
+ if(ok){unwait();ok.classList.remove('hint');{const hd=sv&&sv.querySelector('#held');if(hd){hd.classList.add('go');setTimeout(()=>{hd.style.visibility='hidden'},1250)}}f.textContent='⭐';play('chime',.6);setTimeout(()=>play('star',.5),400);
   bubble('شكرًا يا '+(HERO.name||(HERO.g==='m'?'بطلي':'بطلتي'))+' 💖');
   tapsDone++;const TT=D.segments.filter(x=>x.tap).length;const praise=()=>fb('14{g}.mp3',()=>{gap=setTimeout(next,500)});
   if((tapsDone===1||tapsDone===TT)&&nameSrc()){busy=true;sayName(()=>{busy=false;gap=setTimeout(next,600)},'_thx')}else praise();}
