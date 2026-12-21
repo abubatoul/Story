@@ -107,7 +107,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.50</div>
+<div id="ver">v0.51</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -165,19 +165,19 @@ fetch(dir+'story.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{D=d;
 
 async function put(j){const t=await SV[j];const box=S[j]&&S[j].querySelector('.sv');if(box)box.innerHTML=t}
 let showTok=0;
-function show(j){if(j===cur||!S[j])return;const a=S[cur],b=S[j],fwd=j>cur,tok=++showTok;
- put(j);if(AC)play('flip',.35);
+function show(j,quiet){if(j===cur||!S[j])return;const a=S[cur],b=S[j],fwd=j>cur,tok=++showTok;
+ put(j);if(AC&&!quiet)play('flip',.35);
  S.forEach(x=>{x.classList.remove('out','in','on');if(x!==a&&x!==b){const v=x.querySelector('.sv');if(v&&v.innerHTML)v.innerHTML=''}});
  b.classList.add('on');
  if(a&&a!==b){if(fwd)a.classList.add('out');else{b.classList.add('in');a.classList.add('on')}}
  setTimeout(()=>{if(tok!==showTok)return;b.classList.remove('in');b.classList.add('on');if(a&&a!==b){a.classList.remove('out','on');const bx=a.querySelector('.sv');if(bx)bx.innerHTML=''}},1150);
  cur=j;ambient(D.amb&&D.amb[j]);}
-function load(i,noShow){k=(i+N)%N;if(k===0){tapsDone=0;greeted=false;introDone=false}fired=new Set();if(!noShow)show(D.segments[k].s);bar.style.width=(k/N*100)+'%';au.src=dir+A(D.segments[k].a);unwait();FB.pause();busy=false;miss=0;reveal(!!D.segments[k].reveal);}
+function load(i,noShow){k=(i+N)%N;if(k===0){tapsDone=0;greeted=false;introDone=false}fired=new Set();if(!noShow)show(D.segments[k].s);bar.style.width=(k/N*100)+'%';au.src=dir+A(D.segments[k].a);try{const nx=D.segments[(k+1)%N];if(nx)fetch(dir+A(nx.a)).catch(()=>{})}catch(e){}unwait();FB.pause();busy=false;miss=0;reveal(!!D.segments[k].reveal);}
 function next(){clearTimeout(gap);if(k===N-1){playing=false;ended=true;pl.textContent='↺ أعد الحكاية';syncF();music(false);ambient('');setTimeout(quizCall,700);return;}load(k+1);if(playing)au.play().catch(skip);}
 function skip(){clearTimeout(gap);gap=setTimeout(next,2500);}
 au.onended=()=>{const g=D.segments[k];const cont=()=>{if(g.tap){waitTap()}else gap=setTimeout(next,700)};if(g.nm&&D.interactive){if(nameSrc())sayName(()=>waPlay(dir+A(g.nm[0]),cont));else waPlay(dir+A(g.nm[1]),cont)}else cont()};
 au.onerror=()=>{if(playing)skip();};
-au.ontimeupdate=()=>{if(!D)return;const c=D.segments[k].cue;if(c){const L=Array.isArray(c[0])?c:[c];let to=null;L.forEach(x=>{if(au.currentTime>=x[0])to=x[1]});if(to!==null&&cur!==to)show(to);}
+au.ontimeupdate=()=>{if(!D)return;const c=D.segments[k].cue;if(c){const L=Array.isArray(c[0])?c:[c];let to=null;L.forEach(x=>{if(au.currentTime>=x[0])to=x[1]});if(to!==null&&cur!==to)show(to,true);}
  (D.sfx||[]).forEach((x,i)=>{if(x.seg===k&&!fired.has(i)&&au.currentTime>=x.t){fired.add(i);play(x.s,.6)}});
  if(au.duration)bar.style.width=((k+au.currentTime/au.duration)/N*100)+'%';};
 const GV=new Audio();GV.preload='auto';let gvOk=false;
@@ -232,7 +232,7 @@ function bubble(t){const b=document.createElement('div');b.className='bub';b.tex
 function tapAnswer(e,sv){if(busy)return;clearTimeout(idleT);
  const ok=e.target.closest('#ok');
  const r=st.getBoundingClientRect(),f=document.createElement('span');f.className='fx';f.style.left=(e.clientX-r.left)+'px';f.style.top=(e.clientY-r.top)+'px';
- if(ok){unwait();ok.classList.remove('hint');f.textContent='⭐';play('chime',.6);setTimeout(()=>play('star',.5),400);
+ if(ok){unwait();ok.classList.remove('hint');{const hd=sv&&sv.querySelector('#held');if(hd)hd.classList.add('go')}f.textContent='⭐';play('chime',.6);setTimeout(()=>play('star',.5),400);
   bubble('شكرًا يا '+(HERO.name||(HERO.g==='m'?'بطلي':'بطلتي'))+' 💖');
   tapsDone++;const TT=D.segments.filter(x=>x.tap).length;const praise=()=>fb('14{g}.mp3',()=>{gap=setTimeout(next,500)});
   if((tapsDone===1||tapsDone===TT)&&nameSrc()){busy=true;sayName(()=>{busy=false;gap=setTimeout(next,600)},'_thx')}else praise();}
