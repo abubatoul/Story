@@ -107,7 +107,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.53</div>
+<div id="ver">v0.54</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -237,7 +237,7 @@ function tapAnswer(e,sv){if(busy)return;clearTimeout(idleT);
   tapsDone++;const TT=D.segments.filter(x=>x.tap).length;const praise=()=>fb('14{g}.mp3',()=>{gap=setTimeout(next,500)});
   if((tapsDone===1||tapsDone===TT)&&nameSrc()){busy=true;sayName(()=>{busy=false;gap=setTimeout(next,600)},'_thx')}else praise();}
  else{miss++;f.textContent='🤍';play('nope',.45);const cw=e.target.closest('.card');if(cw){cw.classList.remove('shk');void cw.getBoundingClientRect();cw.classList.add('shk');setTimeout(()=>cw.classList.remove('shk'),600)}
-  if(miss===1)fb('15{g}.mp3',()=>{if(waiting)waitTap()});else giveHint();}
+  if(miss===1){busy=true;FB.pause();const hv=svNow(),ho=hv&&hv.querySelector('#ok');const H=()=>{if(ho)ho.classList.add('hint');const t=D.segments[k].tap;if(t)waPlay(dir+A(t),()=>{busy=false;if(waiting)waitTap()});else{busy=false;if(waiting)waitTap()}};if(nameSrc())waPlay('no-0.mp3',()=>sayName(H));else waPlay('no-'+(HERO.g==='m'?'m':'f')+'.mp3',H)}else giveHint();}
  st.appendChild(f);setTimeout(()=>f.remove(),1000);}
 
 /* ---------- quiz + stars ---------- */
