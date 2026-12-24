@@ -1,7 +1,7 @@
 // حكايات قبل النوم — نفس طريقة عدّاد الركعات: يفتح من المحفوظ في الجوال على طول، ويحدّث المحفوظ بالخلفية.
 // أي رابط فيه ?v= (للتجربة) يجي من الإنترنت أول.
 // غيّر رقم C مع كل إصدار جديد عشان يطلع شريط «تحديث جديد جاهز».
-const C='hk-v0.57';
+const C='hk-v0.58';
 const A=['./','index.html','story.html','manifest.json','stories/list.json','names/names.json','icon-192.png','apple-touch-icon.png',
  'fonts/marhey-arabic-500-normal.woff2','fonts/marhey-arabic-700-normal.woff2',
  'stories/farfour/scene0.svg','stories/seed/scene0.svg','stories/nest/scene0.svg','stories/bee/scene0.svg','stories/kitten/scene0.svg','stories/ring/scene0.svg','stories/lujuna/scene0.svg','stories/rawan/scene0.svg','stories/nour/scene0.svg'];

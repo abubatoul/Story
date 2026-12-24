@@ -2,7 +2,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>@font-face{font-family:Marhey;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/marhey-arabic-500-normal.woff2) format("woff2")}@font-face{font-family:Marhey;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/marhey-arabic-700-normal.woff2) format("woff2")}</style><link rel="preload" href="fonts/marhey-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Marhey;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/marhey-arabic-500-normal.woff2) format("woff2")}@font-face{font-family:Marhey;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/marhey-arabic-700-normal.woff2) format("woff2")}.nofly [style*="animation:fly"]{animation:none!important}
+</style><link rel="preload" href="fonts/marhey-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="حكايات"><title>حكايات قبل النوم</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,"Geeza Pro",sans-serif;background:#fdf8f0;color:#5b4a42;text-align:center;transition:background .4s}
 header{display:flex;align-items:center;justify-content:space-between;max-width:640px;margin:0 auto;padding:12px 16px 0}
@@ -107,7 +108,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.57</div>
+<div id="ver">v0.58</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -168,7 +169,7 @@ let showTok=0;
 function show(j,quiet){if(j===cur||!S[j])return;const a=S[cur],b=S[j],fwd=j>cur,tok=++showTok;
  put(j);if(AC&&!quiet)play('flip',.35);
  S.forEach(x=>{x.classList.remove('out','in','on');if(x!==a&&x!==b){const v=x.querySelector('.sv');if(v&&v.innerHTML)v.innerHTML=''}});
- b.classList.add('on');
+ b.classList.add('on');if(window.__noFly){b.classList.add('nofly');window.__noFly=false}else b.classList.remove('nofly');
  if(a&&a!==b){if(fwd)a.classList.add('out');else{b.classList.add('in');a.classList.add('on')}}
  setTimeout(()=>{if(tok!==showTok)return;b.classList.remove('in');b.classList.add('on');if(a&&a!==b){a.classList.remove('out','on');const bx=a.querySelector('.sv');if(bx)bx.innerHTML=''}},1150);
  cur=j;ambient(D.amb&&D.amb[j]);}
@@ -241,21 +242,29 @@ function tapAnswer(e,sv){if(busy)return;clearTimeout(idleT);
  st.appendChild(f);setTimeout(()=>f.remove(),1000);}
 
 
-/* ---------- drag the right thing to its place (scenes that have #drop) ---------- */
+/* ---------- drag the right thing to its place (scenes that have #drop and #held) ---------- */
 let DR=null,dragged=false;
 function svPt(svg,e){const P=svg.createSVGPoint();P.x=e.clientX;P.y=e.clientY;return P.matrixTransform(svg.getScreenCTM().inverse())}
-st.addEventListener('pointerdown',e=>{if(!waiting||busy)return;const sv=e.target.closest('.sv');if(!sv)return;const drop=sv.querySelector('#drop');const ok=e.target.closest('#ok');if(!drop||!ok)return;
- const svg=sv.querySelector('svg');if(!svg||!svg.getScreenCTM())return;const hd=sv.querySelector('#held')||ok;const p=svPt(svg,e);
+st.addEventListener('pointerdown',e=>{if(!waiting||busy)return;const sv=e.target.closest('.sv');if(!sv)return;const drop=sv.querySelector('#drop'),hd=sv.querySelector('#held');if(!drop||!hd)return;
+ if(!e.target.closest('#held')&&!(hd.closest('#ok')&&e.target.closest('#ok')))return;
+ const svg=sv.querySelector('svg');if(!svg||!svg.getScreenCTM())return;const p=svPt(svg,e);
  DR={svg,hd,sv,x0:p.x,y0:p.y,dx:0,dy:0,id:e.pointerId,moved:false};hd.style.transition='none';hd.style.transformBox='fill-box';hd.style.transformOrigin='center';e.preventDefault();});
 st.addEventListener('pointermove',e=>{if(!DR||e.pointerId!==DR.id)return;const p=svPt(DR.svg,e);DR.dx=p.x-DR.x0;DR.dy=p.y-DR.y0;if(Math.hypot(DR.dx,DR.dy)>8)DR.moved=true;
  if(DR.moved){DR.hd.style.transform='translate('+DR.dx+'px,'+DR.dy+'px) scale(1.08)';const ok=DR.sv.querySelector('#ok');if(ok)ok.classList.remove('hint')}e.preventDefault();},{passive:false});
+function dragBack(h){h.style.transition='transform .45s ease';h.style.transform='';}
 function dragEnd(e){if(!DR||e.pointerId!==DR.id)return;const d=DR;DR=null;if(!d.moved){d.hd.style.transform='';return}
  dragged=true;setTimeout(()=>{dragged=false},450);
- const dz=d.sv.querySelector('#drop'),tx=+dz.dataset.x,ty=+dz.dataset.y,fx=+dz.dataset.fx,fy=+dz.dataset.fy,kk=+(dz.dataset.k||1);
- if(Math.hypot(fx+d.dx-tx,fy+d.dy-ty)<120){d.hd.style.transition='transform .35s ease-out';d.hd.style.transform='translate('+(tx-fx)+'px,'+(ty-fy)+'px) scale('+kk+')';d.hd.classList.add('placed');
-  dz.style.display='none';d.sv.querySelectorAll('.dhand').forEach(x=>x.style.display='none');tapAnswer({target:d.hd,clientX:e.clientX,clientY:e.clientY},d.sv);}
- else{d.hd.style.transition='transform .45s ease';d.hd.style.transform='';}}
-st.addEventListener('pointerup',dragEnd);st.addEventListener('pointercancel',e=>{if(DR&&e.pointerId===DR.id){DR.hd.style.transition='transform .45s ease';DR.hd.style.transform='';DR=null}});
+ const dz=d.sv.querySelector('#drop'),tx=+dz.dataset.x,ty=+dz.dataset.y,fx=+dz.dataset.fx,fy=+dz.dataset.fy,kk=+(dz.dataset.k||1),R=+(dz.dataset.r||120);
+ const okEl=d.sv.querySelector('#ok')||d.hd;
+ if(Math.hypot(fx+d.dx-tx,fy+d.dy-ty)<R){d.hd.style.transition='transform .35s ease-out';d.hd.style.transform='translate('+(tx-fx)+'px,'+(ty-fy)+'px) scale('+kk+')';d.hd.classList.add('placed');window.__noFly=true;
+  dz.style.display='none';d.sv.querySelectorAll('.dhand').forEach(x=>x.style.display='none');
+  if(d.hd.dataset.keep!=='1')setTimeout(()=>{d.hd.style.visibility='hidden'},450);
+  tapAnswer({target:okEl,clientX:e.clientX,clientY:e.clientY},d.sv);return}
+ // dropped on another card? count it as that choice
+ d.hd.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);d.hd.style.pointerEvents='';
+ const cw=el&&el.closest&&el.closest('.card');dragBack(d.hd);
+ if(cw&&cw.id!=='ok'&&!cw.contains(d.hd))tapAnswer({target:cw,clientX:e.clientX,clientY:e.clientY},d.sv);}
+st.addEventListener('pointerup',dragEnd);st.addEventListener('pointercancel',e=>{if(DR&&e.pointerId===DR.id){dragBack(DR.hd);DR=null}});
 /* ---------- quiz + stars ---------- */
 function stars(){try{return JSON.parse(localStorage.getItem('hk-stars')||'{}')}catch(e){return{}}}
 let gnPending=false;
