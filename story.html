@@ -107,7 +107,7 @@ body.full.wait #tapme{display:block;position:fixed;top:calc(12px + env(safe-area
 <div id="bar"><i></i></div>
 <div class="b"><button id="pv">السابق ▶</button><button id="pl">▶ استمع</button><button id="nx">◀ التالي</button></div>
 <div class="b"><button id="fl">⛶ ملء الشاشة</button><button id="nt">🌙 وضع النوم</button></div>
-<div id="ver">v0.56</div>
+<div id="ver">v0.57</div>
 <div id="fs"><button id="fpl">⏸</button><button id="fx">✕ خروج</button></div>
 <div id="quiz"><div class="qc"><h3>سؤال الحكاية</h3><div class="q" id="qq"></div><div class="qa" id="qa"></div>
 <div class="bigstar" id="bs">⭐</div><div class="qm" id="qm"></div>
@@ -206,7 +206,7 @@ const FX=['✨','💖','⭐','🌸','💫'];
 st.addEventListener('click',e=>{
  if(document.body.classList.contains('full'))peek();
  const sv=e.target.closest('.sv');if(!sv)return;ac();
- if(waiting){tapAnswer(e,sv);return}
+ if(waiting){if(dragged)return;tapAnswer(e,sv);return}
  const ch=e.target.closest('.ch');
  if(ch){ch.classList.remove('tapped');void ch.getBoundingClientRect();ch.classList.add('tapped');ch.addEventListener('animationend',()=>ch.classList.remove('tapped'),{once:true});play(TAPS[ch.dataset.ch]||'pop',.55)}
  else play('pop',.35);
@@ -232,7 +232,7 @@ function bubble(t){const b=document.createElement('div');b.className='bub';b.tex
 function tapAnswer(e,sv){if(busy)return;clearTimeout(idleT);
  const ok=e.target.closest('#ok');
  const r=st.getBoundingClientRect(),f=document.createElement('span');f.className='fx';f.style.left=(e.clientX-r.left)+'px';f.style.top=(e.clientY-r.top)+'px';
- if(ok){unwait();ok.classList.remove('hint');{const hd=sv&&sv.querySelector('#held');if(hd){hd.classList.add('go');if(hd.dataset.keep!=='1')setTimeout(()=>{hd.style.visibility='hidden'},1250)}}f.textContent='⭐';play('chime',.6);setTimeout(()=>play('star',.5),400);
+ if(ok){unwait();ok.classList.remove('hint');{const hd=sv&&sv.querySelector('#held');if(hd&&!hd.classList.contains('placed')){hd.classList.add('go');if(hd.dataset.keep!=='1')setTimeout(()=>{hd.style.visibility='hidden'},1250)}}f.textContent='⭐';play('chime',.6);setTimeout(()=>play('star',.5),400);
   bubble('شكرًا يا '+(HERO.name||(HERO.g==='m'?'بطلي':'بطلتي'))+' 💖');
   tapsDone++;const TT=D.segments.filter(x=>x.tap).length;const praise=()=>fb('14{g}.mp3',()=>{gap=setTimeout(next,500)});
   if((tapsDone===1||tapsDone===TT)&&nameSrc()){busy=true;sayName(()=>{busy=false;gap=setTimeout(next,600)},'_thx')}else praise();}
@@ -240,6 +240,22 @@ function tapAnswer(e,sv){if(busy)return;clearTimeout(idleT);
   if(miss===1){busy=true;FB.pause();const hv=svNow(),ho=hv&&hv.querySelector('#ok');const H=()=>{if(ho)ho.classList.add('hint');const t=D.segments[k].tap;if(t)waPlay(dir+A(t),()=>{busy=false;if(waiting)waitTap()});else{busy=false;if(waiting)waitTap()}};if(nameSrc())waPlay('no-0.mp3',()=>sayName(H));else waPlay('no-'+(HERO.g==='m'?'m':'f')+'.mp3',H)}else giveHint();}
  st.appendChild(f);setTimeout(()=>f.remove(),1000);}
 
+
+/* ---------- drag the right thing to its place (scenes that have #drop) ---------- */
+let DR=null,dragged=false;
+function svPt(svg,e){const P=svg.createSVGPoint();P.x=e.clientX;P.y=e.clientY;return P.matrixTransform(svg.getScreenCTM().inverse())}
+st.addEventListener('pointerdown',e=>{if(!waiting||busy)return;const sv=e.target.closest('.sv');if(!sv)return;const drop=sv.querySelector('#drop');const ok=e.target.closest('#ok');if(!drop||!ok)return;
+ const svg=sv.querySelector('svg');if(!svg||!svg.getScreenCTM())return;const hd=sv.querySelector('#held')||ok;const p=svPt(svg,e);
+ DR={svg,hd,sv,x0:p.x,y0:p.y,dx:0,dy:0,id:e.pointerId,moved:false};hd.style.transition='none';hd.style.transformBox='fill-box';hd.style.transformOrigin='center';e.preventDefault();});
+st.addEventListener('pointermove',e=>{if(!DR||e.pointerId!==DR.id)return;const p=svPt(DR.svg,e);DR.dx=p.x-DR.x0;DR.dy=p.y-DR.y0;if(Math.hypot(DR.dx,DR.dy)>8)DR.moved=true;
+ if(DR.moved){DR.hd.style.transform='translate('+DR.dx+'px,'+DR.dy+'px) scale(1.08)';const ok=DR.sv.querySelector('#ok');if(ok)ok.classList.remove('hint')}e.preventDefault();},{passive:false});
+function dragEnd(e){if(!DR||e.pointerId!==DR.id)return;const d=DR;DR=null;if(!d.moved){d.hd.style.transform='';return}
+ dragged=true;setTimeout(()=>{dragged=false},450);
+ const dz=d.sv.querySelector('#drop'),tx=+dz.dataset.x,ty=+dz.dataset.y,fx=+dz.dataset.fx,fy=+dz.dataset.fy,kk=+(dz.dataset.k||1);
+ if(Math.hypot(fx+d.dx-tx,fy+d.dy-ty)<120){d.hd.style.transition='transform .35s ease-out';d.hd.style.transform='translate('+(tx-fx)+'px,'+(ty-fy)+'px) scale('+kk+')';d.hd.classList.add('placed');
+  dz.style.display='none';d.sv.querySelectorAll('.dhand').forEach(x=>x.style.display='none');tapAnswer({target:d.hd,clientX:e.clientX,clientY:e.clientY},d.sv);}
+ else{d.hd.style.transition='transform .45s ease';d.hd.style.transform='';}}
+st.addEventListener('pointerup',dragEnd);st.addEventListener('pointercancel',e=>{if(DR&&e.pointerId===DR.id){DR.hd.style.transition='transform .45s ease';DR.hd.style.transform='';DR=null}});
 /* ---------- quiz + stars ---------- */
 function stars(){try{return JSON.parse(localStorage.getItem('hk-stars')||'{}')}catch(e){return{}}}
 let gnPending=false;
